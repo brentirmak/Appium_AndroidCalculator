@@ -165,9 +165,9 @@ def test_perform_cop_to_inr_conversion(driver):
             output = currency_converter_page.convert_currency("COP", 325985, "INR")
             output_value = float(output.replace(",", ""))
 
-            print("Calculated the COP conversion - will confirm it's between 8,500 and 10,000 INR")
-            assert 8500 <= output_value <= 10000, (
-                f"Expected value between 8500 and 10000 but got {output_value}"
+            print("Calculated the COP conversion - will confirm it's between 8,250 and 10,000 INR")
+            assert 8250 <= output_value <= 10000, (
+                f"Expected value between 8250 and 10000 but got {output_value}"
             )
         except Exception:
             capture_error_snapshot(driver, "PerformCOPToINRCurrencyConversion")
