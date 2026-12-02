@@ -106,19 +106,29 @@ class AICalculatorPage(BasePage):
             three_free_messages_button = WebDriverWait(self.driver, 10).until(
                 EC.element_to_be_clickable(self.THREE_FREE_MESSAGES_BUTTON)
             )
-            three_free_messages_button.click()
-            print("3 Free Messages button has been clicked")
             try:
-                print("Will click on the Close 1/2 ad icon/button")
+                three_free_messages_button.click()
+                print("1st try - 3 Free Messages button has been clicked")
+                print("1st try - Will click on the Close 1/2 ad icon/button")
                 self.click(self.REWARD_GRANTED_MSG)
-                print("Clicked on the Close 1/2 ad icon/button")
-                print("Will click on the Reward Granted confirmation icon/button")
+                print("1st try - Clicked on the Close 1/2 ad icon/button")
+                print("1st try - Will click on the Reward Granted confirmation icon/button")
                 self.click(self.CLOSE_TEST_AD_ICON)
-                print("Reward granted confirmation icon/button has been clicked")
+                print("1st try - Reward granted confirmation icon/button has been clicked")
             except:
-                print("1/2 ad was NOT displayed - will proceed to simply close ad")
-                self.click_ad_closed_icon()
-                print("Clicked on the close ad button")
+                try:
+                    three_free_messages_button.click()
+                    print("2nd try - 3 Free Messages button has been clicked")
+                    print("2nd try - Will click on the Close 1/2 ad icon/button")
+                    self.click(self.REWARD_GRANTED_MSG)
+                    print("2nd try - Clicked on the Close 1/2 ad icon/button")
+                    print("2nd try - Will click on the Reward Granted confirmation icon/button")
+                    self.click(self.CLOSE_TEST_AD_ICON)
+                    print("2nd try - Reward granted confirmation icon/button has been clicked")
+                except:
+                    print("1/2 ad was NOT displayed - will proceed to simply close ad")
+                    self.click_ad_closed_icon()
+                    print("Clicked on the close ad button")
             print("Will verify that the answer is '4' is displayed")
             value = self.find(self.ANSWER_VALUE).text
             print("Value: ", value)
