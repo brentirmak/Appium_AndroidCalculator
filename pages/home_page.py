@@ -63,17 +63,22 @@ class HomePage(BasePage):
                 except:
                     print("Close icon not found yet")
 
-            if counter == 3 or counter == 6 or counter == 9:
+            if counter == 2 or counter == 5 or counter == 8:
                 print("1st variation - Ad may have a different look and feel - will attempt to close it")
                 self.dismiss_test_ad_alt()
                 print("1st variation - Attempted to close the ad with the different look and feel")
 
-            if counter == 4 or counter == 7 or counter == 10:
+            if counter == 3 or counter == 6 or counter == 9:
                 print("2nd variation - Ad may have a different look and feel - will attempt to close it")
                 self.dismiss_test_ad_alt2()
                 print("2nd variation - Attempted to close the ad with the different look and feel")
 
-            if counter == 15:
+            if counter == 4 or counter == 7 or counter == 10:
+                print("3rd variation - Ad may have a different look and feel - will attempt to close it")
+                self.dismiss_test_ad_alt3()
+                print("3rd variation - Attempted to close the ad with the different look and feel")
+
+            if counter == 11:
                 print("Need to break out of loop and fail test")
                 return False
 
@@ -109,6 +114,9 @@ class HomePage(BasePage):
 
     def dismiss_test_ad_alt2(self):
         self.driver.execute_script("mobile: clickGesture", {"x": 135, "y": 2280})
+
+    def dismiss_test_ad_alt3(self):
+        self.driver.execute_script("mobile: clickGesture", {"x": 989, "y": 164})
 
     def get_run_type(self):
         if "JENKINS_SERVER_COOKIE" in os.environ or "BUILD_NUMBER" in os.environ:
