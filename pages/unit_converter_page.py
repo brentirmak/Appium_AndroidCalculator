@@ -2,6 +2,7 @@ from appium.webdriver.common.appiumby import AppiumBy
 from pages.base_page import BasePage
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import NoSuchElementException
 import time
 
 class UnitConverterPage(BasePage):
@@ -196,6 +197,14 @@ class UnitConverterPage(BasePage):
                 print("Will click on the foot option")
                 self.click(self.FT_UNIT)
                 print("Clicked on the foot option")
+            if unit == "mm":
+                print("Will click on the mm option - need to scroll")
+                self.scroll_and_click("mm")
+                print("Clicked on the mm option")
+            if unit == "dm":
+                print("Will click on the dm option - need to scroll")
+                self.scroll_and_click("dm")
+                print("Clicked on the dm option")
         else:
             print("We are NOT on the 'Choose Unit' page")
 
@@ -234,6 +243,14 @@ class UnitConverterPage(BasePage):
                 print("Will click on the foot option")
                 self.click(self.FT_UNIT)
                 print("Clicked on the foot option")
+            if unit == "mm":
+                print("Will click on the mm option - need to scroll")
+                self.scroll_and_click("mm")
+                print("Clicked on the mm option")
+            if unit == "dm":
+                print("Will click on the dm option - need to scroll")
+                self.scroll_and_click("dm")
+                print("Clicked on the dm option")
         else:
             print("We are NOT on the 'Choose Unit' page")
 
@@ -584,7 +601,7 @@ class UnitConverterPage(BasePage):
         self.select_length_from_unit(length_from)
         print(f"Selected {length_from} for the from field - will select {length_to} for the to field")
         self.select_length_to_unit(length_to)
-        print(f"Selected inches for the to field - will enter {length_from_value} into the cm field")
+        print(f"Selected {length_to} for the to field - will enter {length_from_value} into the {length_from} field")
         self.click(self.FROM_FIELD)
         self.enter_number(length_from_value)
         print(f"Entered {length_from_value} into the {length_from} field - will check the {length_to} value")
@@ -676,3 +693,23 @@ class UnitConverterPage(BasePage):
 
         result_element = self.find(self.RESULT1)
         return result_element.text
+
+    def scroll_and_click(self, unit):
+        size = self.driver.get_window_size()
+
+        for _ in range(10):
+            try:
+                self.driver.find_element(AppiumBy.XPATH, f'//*[@text="{unit}"]').click()
+                break
+            except NoSuchElementException:
+                self.driver.execute_script(
+                    "mobile: swipeGesture",
+                    {
+                        "left": int(size["width"] * 0.2),
+                        "top": int(size["height"] * 0.5),
+                        "width": int(size["width"] * 0.6),
+                        "height": int(size["height"] * 0.35),
+                        "direction": "up",
+                        "percent": 0.6,
+                    },
+                )

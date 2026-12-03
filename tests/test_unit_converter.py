@@ -40,6 +40,7 @@ def test_access_unit_converter(driver):
 ############################################################################################
 # CM
 ############################################################################################
+
 @pytest.mark.timeout(175)
 def test_perform_cm_to_in_conversion1(driver):
     unit_converter_page = UnitConverterPage(driver)
@@ -180,6 +181,91 @@ def test_perform_cm_to_yard_conversion2(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformCmToYardConversion2")
             raise
+
+@pytest.mark.timeout(175)
+def test_perform_cm_to_ft_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform CmToFt Conversion1"):
+        try:
+            print("Will calculate the length in feet")
+            output = unit_converter_page.convert_length("cm", "2", "ft")
+            print("Calculated the length - will confirm it's 0.065617 ft")
+            assert output == "0.065617", f"Expected 0.065617 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformCmToFtConversion1")
+            raise
+        
+@pytest.mark.timeout(175)
+def test_perform_cm_to_ft_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform CmToFt Conversion2"):
+        try:
+            print("Will calculate the length in feet")
+            output = unit_converter_page.convert_length("cm", "375.25", "ft")
+            print("Calculated the length - will confirm it's 12.31135 ft")
+            assert output == "12.31135", f"Expected 12.31135 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformCmToFtConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_cm_to_mm_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform CmToMm Conversion1"):
+        try:
+            print("Will calculate the length in mm")
+            output = unit_converter_page.convert_length("cm", "7.9", "mm")
+            print("Calculated the length - will confirm it's 79 mm")
+            assert output == "79", f"Expected 79 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformCmToMmConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_cm_to_mm_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform CmToMm Conversion2"):
+        try:
+            print("Will calculate the length in mm")
+            output = unit_converter_page.convert_length("cm", "666.25", "mm")
+            print("Calculated the length - will confirm it's 6,662.5 mm")
+            assert output == "6,662.5", f"Expected 6,662.5 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformCmToMmConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_cm_to_dm_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform CmToDm Conversion1"):
+        try:
+            print("Will calculate the length in dm")
+            output = unit_converter_page.convert_length("cm", "288", "dm")
+            print("Calculated the length - will confirm it's 28.8 dm")
+            assert output == "28.8", f"Expected 28.8 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformCmToMmConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_cm_to_dm_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform CmToDm Conversion2"):
+        try:
+            print("Will calculate the length in dm")
+            output = unit_converter_page.convert_length("cm", "888931", "dm")
+            print("Calculated the length - will confirm it's 88,893.1 dm")
+            assert output == "88,893.1", f"Expected 88,893.1 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformCmToMmConversion2")
+            raise
+
 ############################################################################################
 # INCHES
 ############################################################################################
