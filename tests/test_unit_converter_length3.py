@@ -69,3 +69,87 @@ def test_perform_ft_to_cm_conversion2(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformFtToCmConversion2")
             raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_inches_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToInches Conversion1"):
+        try:
+            print("Will calculate the length in inches")
+            output = unit_converter_page.convert_length("ft", "11", "inches")
+            print("Calculated the length - will confirm it's 131.99974 inches")
+            assert output == "131.99974", f"Expected 131.99974 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToInchesConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_inches_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToInches Conversion2"):
+        try:
+            print("Will calculate the length in inches")
+            output = unit_converter_page.convert_length("ft", "68.25", "inches")
+            print("Calculated the length - will confirm it's 818.99836 inches")
+            assert output == "818.99836", f"Expected 818.99836 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToInchesConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_meters_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToMeters Conversion1"):
+        try:
+            print("Will calculate the length in inches")
+            output = unit_converter_page.convert_length("ft", "5", "meter")
+            print("Calculated the length - will confirm it's 1.524 meters")
+            assert output == "1.524", f"Expected 1.524 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToMetersConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_meters_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToMeters Conversion2"):
+        try:
+            print("Will calculate the length in inches")
+            output = unit_converter_page.convert_length("ft", "666", "meter")
+            print("Calculated the length - will confirm it's 202.9968 meters")
+            assert output == "202.9968", f"Expected 202.9968 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToMetersConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_km_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToKm Conversion1"):
+        try:
+            print("Will calculate the length in km")
+            output = unit_converter_page.convert_length("ft", "88.22", "kilometer")
+            print("Calculated the length - will confirm it's 0.026889 km")
+            assert output == "0.026889", f"Expected 0.026889 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToKmConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_km_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToKm Conversion2"):
+        try:
+            print("Will calculate the length in km")
+            output = unit_converter_page.convert_length("ft", "1000", "kilometer")
+            print("Calculated the length - will confirm it's 0.3048 km")
+            assert output == "0.3048", f"Expected 0.3048 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToKmConversion2")
+            raise
