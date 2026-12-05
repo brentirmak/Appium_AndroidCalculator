@@ -1,6 +1,5 @@
 '''
-12/3/26 - 73 transactions
-Still need to implement mm and dm conversions
+12/5/26 - 49 transactions
 '''
 
 import pytest
@@ -664,4 +663,60 @@ def test_perform_dm_to_yd_conversion2(driver):
             assert output == "2,651.13736", f"Expected 2,651.13736 but got {output}"
         except Exception:
             capture_error_snapshot(driver, "PerformDmToYdConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_dm_to_ft_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform DmToFt Conversion1"):
+        try:
+            print("Will calculate the length in ft")
+            output = unit_converter_page.convert_length("dm", "724", "ft")
+            print("Calculated the length - will confirm it's 237.53281 ft")
+            assert output == "237.53281", f"Expected 237.53281 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformDmToFtConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_dm_to_ft_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform DmToFt Conversion2"):
+        try:
+            print("Will calculate the length in ft")
+            output = unit_converter_page.convert_length("dm", "33", "ft")
+            print("Calculated the length - will confirm it's 10.82677 ft")
+            assert output == "10.82677", f"Expected 10.82677 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformDmToFtConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_dm_to_mm_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform DmToMm Conversion1"):
+        try:
+            print("Will calculate the length in mm")
+            output = unit_converter_page.convert_length("dm", "855", "mm")
+            print("Calculated the length - will confirm it's 85,500 mm")
+            assert output == "85,500", f"Expected 85,500 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformDmToMmConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_dm_to_mm_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform DmToMm Conversion2"):
+        try:
+            print("Will calculate the length in mm")
+            output = unit_converter_page.convert_length("dm", "472836", "mm")
+            print("Calculated the length - will confirm it's 47,283,600 mm")
+            assert output == "47,283,600", f"Expected 47,283,600 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformDmToMmConversion2")
             raise

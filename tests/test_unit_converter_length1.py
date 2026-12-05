@@ -1,6 +1,5 @@
 '''
-12/3/26 - 73 transactions
-Still need to implement mm and dm conversions
+12/5/26 - 49 transactions
 '''
 
 import pytest
@@ -408,6 +407,35 @@ def test_perform_in_to_yard_conversion2(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformInchToYardConversion2")
             raise
+
+@pytest.mark.timeout(175)
+def test_perform_in_to_ft_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform InchToFt Conversion1"):
+        try:
+            print("Will calculate the length in ft")
+            output = unit_converter_page.convert_length("inches", "555", "ft")
+            print("Calculated the length - will confirm it's 46.25009 ft")
+            assert output == "46.25009", f"Expected 46.25009 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformInchToFtConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_in_to_ft_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform InchToFt Conversion2"):
+        try:
+            print("Will calculate the length in ft")
+            output = unit_converter_page.convert_length("inches", "0.77", "ft")
+            print("Calculated the length - will confirm it's 0.064167 ft")
+            assert output == "0.064167", f"Expected 0.064167 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformInchToFtConversion2")
+            raise
+
 
 @pytest.mark.timeout(175)
 def test_perform_in_to_mm_conversion1(driver):

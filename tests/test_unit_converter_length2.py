@@ -1,6 +1,5 @@
 '''
-12/3/26 - 73 transactions
-Still need to implement mm and dm conversions
+12/5/26 - 49 transactions
 '''
 
 import pytest
