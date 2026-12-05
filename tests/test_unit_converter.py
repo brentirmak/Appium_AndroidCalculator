@@ -1062,6 +1062,90 @@ def test_perform_miles_to_yd_conversion2(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformMilesToYdConversion2")
             raise
+
+@pytest.mark.timeout(175)
+def test_perform_miles_to_ft_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MilesToFt Conversion1"):
+        try:
+            print("Will calculate the length in ft")
+            output = unit_converter_page.convert_length("mile", "0.4", "ft")
+            print("Calculated the length - will confirm it's 2,112.0006534 ft")
+            assert output == "2,112.0006534", f"Expected 2,112.0006534 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMilesToFtConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_miles_to_ft_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MilesToFt Conversion2"):
+        try:
+            print("Will calculate the length in ft")
+            output = unit_converter_page.convert_length("mile", "0.00006", "ft")
+            print("Calculated the length - will confirm it's 0.3168 ft")
+            assert output == "0.3168", f"Expected 0.3168 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMilesToFtConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_miles_to_mm_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MilesToMm Conversion1"):
+        try:
+            print("Will calculate the length in mm")
+            output = unit_converter_page.convert_length("mile", "0.00000007", "mm")
+            print("Calculated the length - will confirm it's 0.11265 mm")
+            assert output == "0.11265", f"Expected 0.11265 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMilesToMmConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_miles_to_mm_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MilesToMm Conversion2"):
+        try:
+            print("Will calculate the length in mm")
+            output = unit_converter_page.convert_length("mile", "0.008", "mm")
+            print("Calculated the length - will confirm it's 12,874.75598 mm")
+            assert output == "12,874.75598", f"Expected 12,874.75598 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMilesToMmConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_miles_to_dm_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MilesToDm Conversion1"):
+        try:
+            print("Will calculate the length in dm")
+            output = unit_converter_page.convert_length("mile", "0.02", "dm")
+            print("Calculated the length - will confirm it's 321.8689 dm")
+            assert output == "321.8689", f"Expected 321.8689 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMilesToDmConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_miles_to_dm_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MilesToDm Conversion2"):
+        try:
+            print("Will calculate the length in dm")
+            output = unit_converter_page.convert_length("mile", "5", "dm")
+            print("Calculated the length - will confirm it's 80,467.22489 dm")
+            assert output == "80,467.22489", f"Expected 80,467.22489 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMilesToDmConversion2")
+            raise
 ############################################################################################
 # YARDS
 ############################################################################################
