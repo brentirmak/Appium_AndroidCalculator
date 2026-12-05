@@ -265,3 +265,63 @@ def test_perform_ft_to_dm_conversion2(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformFtToDmConversion2")
             raise
+
+############################################################################################
+# MM
+############################################################################################
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_cm_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToCm Conversion1"):
+        try:
+            print("Will calculate the length in cm")
+            output = unit_converter_page.convert_length("mm", "55", "cm")
+            print("Calculated the length - will confirm it's 5.5 cm(s)")
+            assert output == "5.5", f"Expected 5.5 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToCmConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_cm_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToCm Conversion2"):
+        try:
+            print("Will calculate the length in cm")
+            output = unit_converter_page.convert_length("mm", "123456", "cm")
+            print("Calculated the length - will confirm it's 12,345.6 cm(s)")
+            assert output == "12,345.6", f"Expected 12,345.6 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToCmConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_inches_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToInches Conversion1"):
+        try:
+            print("Will calculate the length in inches")
+            output = unit_converter_page.convert_length("mm", "88014", "inches")
+            print("Calculated the length - will confirm it's 3,465.11118 inch(es)")
+            assert output == "3,465.11118", f"Expected 3,465.11118 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToInchesConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_inches_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToInches Conversion2"):
+        try:
+            print("Will calculate the length in inches")
+            output = unit_converter_page.convert_length("mm", "375", "inches")
+            print("Calculated the length - will confirm it's 14.76375 inch(es)")
+            assert output == "14.76375", f"Expected 14.76375 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToInchesConversion2")
+            raise
