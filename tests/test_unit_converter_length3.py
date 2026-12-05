@@ -437,3 +437,59 @@ def test_perform_mm_to_yd_conversion2(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformMmToYdConversion2")
             raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_ft_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToFt Conversion1"):
+        try:
+            print("Will calculate the length in ft")
+            output = unit_converter_page.convert_length("mm", "250", "ft")
+            print("Calculated the length - will confirm it's 0.82021 ft")
+            assert output == "0.82021", f"Expected 0.82021 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToFtConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_ft_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToFt Conversion2"):
+        try:
+            print("Will calculate the length in ft")
+            output = unit_converter_page.convert_length("mm", "0.1", "ft")
+            print("Calculated the length - will confirm it's 0.00032808 ft")
+            assert output == "0.00032808", f"Expected 0.00032808 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToFtConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_dm_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToDm Conversion1"):
+        try:
+            print("Will calculate the length in dm")
+            output = unit_converter_page.convert_length("mm", "600", "dm")
+            print("Calculated the length - will confirm it's 6 dm")
+            assert output == "6", f"Expected 6 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToDmConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_dm_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToDm Conversion2"):
+        try:
+            print("Will calculate the length in dm")
+            output = unit_converter_page.convert_length("mm", "1285", "dm")
+            print("Calculated the length - will confirm it's 12.85 dm")
+            assert output == "12.85", f"Expected 12.85 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToDmConversion2")
+            raise
