@@ -381,3 +381,59 @@ def test_perform_mm_to_km_conversion2(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformMmToKmConversion2")
             raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_miles_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToMiles Conversion1"):
+        try:
+            print("Will calculate the length in miles")
+            output = unit_converter_page.convert_length("mm", "365", "mile")
+            print("Calculated the length - will confirm it's 0.0002268 miles")
+            assert output == "0.0002268", f"Expected 0.0002268 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToMilesConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_miles_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToMiles Conversion2"):
+        try:
+            print("Will calculate the length in miles")
+            output = unit_converter_page.convert_length("mm", "772233", "mile")
+            print("Calculated the length - will confirm it's 0.47984 miles")
+            assert output == "0.47984", f"Expected 0.47984 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToMilesConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_yd_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToYd Conversion1"):
+        try:
+            print("Will calculate the length in yd")
+            output = unit_converter_page.convert_length("mm", "99999", "yd")
+            print("Calculated the length - will confirm it's 109.36024 yd")
+            assert output == "109.36024", f"Expected 109.36024 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToYdConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_yd_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToYd Conversion2"):
+        try:
+            print("Will calculate the length in yd")
+            output = unit_converter_page.convert_length("mm", "555555", "yd")
+            print("Calculated the length - will confirm it's 607.56234 yd")
+            assert output == "607.56234", f"Expected 607.56234 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToYdConversion2")
+            raise
