@@ -153,3 +153,59 @@ def test_perform_ft_to_km_conversion2(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformFtToKmConversion2")
             raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_miles_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToMiles Conversion1"):
+        try:
+            print("Will calculate the length in miles")
+            output = unit_converter_page.convert_length("ft", "88.22", "mile")
+            print("Calculated the length - will confirm it's 0.016708 miles")
+            assert output == "0.016708", f"Expected 0.016708 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToMilesConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_miles_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToMiles Conversion2"):
+        try:
+            print("Will calculate the length in miles")
+            output = unit_converter_page.convert_length("ft", "125000", "mile")
+            print("Calculated the length - will confirm it's 23.67424 miles")
+            assert output == "23.67424", f"Expected 23.67424 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToMilesConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_yd_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToYd Conversion1"):
+        try:
+            print("Will calculate the length in yards")
+            output = unit_converter_page.convert_length("ft", "444", "yd")
+            print("Calculated the length - will confirm it's 148 yards")
+            assert output == "148", f"Expected 148 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToYdConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_ft_to_yd_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform FtToYd Conversion2"):
+        try:
+            print("Will calculate the length in yards")
+            output = unit_converter_page.convert_length("ft", "329", "yd")
+            print("Calculated the length - will confirm it's 109.66667 yards")
+            assert output == "109.66667", f"Expected 109.66667 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformFtToYdConversion2")
+            raise
