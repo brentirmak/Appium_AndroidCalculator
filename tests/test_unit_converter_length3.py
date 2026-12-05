@@ -325,3 +325,59 @@ def test_perform_mm_to_inches_conversion2(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformMmToInchesConversion2")
             raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_meters_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToMeters Conversion1"):
+        try:
+            print("Will calculate the length in meters")
+            output = unit_converter_page.convert_length("mm", "852", "meter")
+            print("Calculated the length - will confirm it's 0.852 meters")
+            assert output == "0.852", f"Expected 0.852 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToMetersConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_meters_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToMeters Conversion2"):
+        try:
+            print("Will calculate the length in meters")
+            output = unit_converter_page.convert_length("mm", "789000000", "meter")
+            print("Calculated the length - will confirm it's 789,000 meters")
+            assert output == "789,000", f"Expected 789,000 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToMetersConversion2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_km_conversion1(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToKm Conversion1"):
+        try:
+            print("Will calculate the length in kilometers")
+            output = unit_converter_page.convert_length("mm", "258000", "kilometer")
+            print("Calculated the length - will confirm it's 0.258 km")
+            assert output == "0.258", f"Expected 0.258 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToKmConversion1")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_mm_to_km_conversion2(driver):
+    unit_converter_page = UnitConverterPage(driver)
+
+    with appium_transaction("Perform MmToKm Conversion2"):
+        try:
+            print("Will calculate the length in kilometers")
+            output = unit_converter_page.convert_length("mm", "666666", "kilometer")
+            print("Calculated the length - will confirm it's 0.66667 km")
+            assert output == "0.66667", f"Expected 0.66667 but got {output}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformMmToKmConversion2")
+            raise
