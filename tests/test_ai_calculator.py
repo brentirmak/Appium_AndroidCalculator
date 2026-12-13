@@ -58,6 +58,8 @@ def test_clear_chat_history(driver):
             capture_error_snapshot(driver, "ClearChatHistory")
             raise
 
+# Disabled as these tests require internet connnection
+'''
 @pytest.mark.timeout(175)
 def test_perform_ai_chat_calculation(driver):
     ai_calculator = AICalculatorPage(driver)
@@ -108,3 +110,4 @@ def test_perform_2nd_ai_chat_calculation(driver):
         except Exception:
             capture_error_snapshot(driver, "Perform2ndAIChatCalculation")
             raise
+'''
