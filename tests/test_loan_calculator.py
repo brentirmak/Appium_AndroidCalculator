@@ -30,10 +30,10 @@ def test_access_loan_calculator(driver):
 def test_perform_equal_principle_payment_loan_calculation1(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
 
-    loan_principle_amount = 100
-    interest_percentage = 5
-    interest_term = 252
-    expected_total_interest_amount = 52.71
+    loan_principle_amount = 8750
+    interest_percentage = 12.5
+    interest_term = 216
+    expected_total_interest_amount = 9889.32
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
@@ -55,10 +55,10 @@ def test_perform_equal_principle_payment_loan_calculation1(driver):
 def test_perform_equal_principle_payment_loan_calculation2(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
 
-    loan_principle_amount = 850
-    interest_percentage = 5
+    loan_principle_amount = 650000
+    interest_percentage = 7.5
     interest_term = 240
-    expected_total_interest_amount = 426.77
+    expected_total_interest_amount = 489531.25
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
@@ -80,10 +80,10 @@ def test_perform_equal_principle_payment_loan_calculation2(driver):
 def test_perform_equal_total_payment_loan_calculation1(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
 
-    loan_principle_amount = 1225
-    interest_percentage = 5
-    interest_term = 240
-    expected_total_interest_amount = 715.27
+    loan_principle_amount = 10000
+    interest_percentage = 3.75
+    interest_term = 288
+    expected_total_interest_amount = 5180.67
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
@@ -105,10 +105,10 @@ def test_perform_equal_total_payment_loan_calculation1(driver):
 def test_perform_equal_total_payment_loan_calculation2(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
 
-    loan_principle_amount = 930125
-    interest_percentage = 5
-    interest_term = 240
-    expected_total_interest_amount = 543094.20
+    loan_principle_amount = 3690
+    interest_percentage = 7
+    interest_term = 312
+    expected_total_interest_amount = 4332.55
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
@@ -131,10 +131,10 @@ def test_perform_equal_total_payment_loan_calculation2(driver):
 def test_perform_bullet_payment_loan_calculation1(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
 
-    loan_principle_amount = 85
-    interest_percentage = 5
-    interest_term = 240
-    expected_total_interest_amount = 85.0
+    loan_principle_amount = 39425
+    interest_percentage = 2.5
+    interest_term = 336
+    expected_total_interest_amount = 27597.50
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
@@ -156,10 +156,10 @@ def test_perform_bullet_payment_loan_calculation1(driver):
 def test_perform_bullet_payment_loan_calculation2(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
 
-    loan_principle_amount = 3333
-    interest_percentage = 5
-    interest_term = 240
-    expected_total_interest_amount = 3333.0
+    loan_principle_amount = 897500
+    interest_percentage = 12.5
+    interest_term = 408
+    expected_total_interest_amount = 3814375.00
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
