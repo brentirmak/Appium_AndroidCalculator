@@ -160,8 +160,12 @@ class LoanCalculatorPage(BasePage):
 
         print("'Equal Total Payment' selected - Will enter the loan principle")
         self.enter_loan_principal(100)
+        #self.click(self.OK_BUTTON)
         #print("Entered the loan principle - will now enter the interest")
         #self.enter_interest(5)
+        #print("Entered the interest - will click on the EQUAL button")
+        #self.click(self.EQUAL_BUTTON)
+        #print("Clicked on the EQUAL button")
         #print("Entered the interest - will enter the term")
         #self.enter_term()
 
