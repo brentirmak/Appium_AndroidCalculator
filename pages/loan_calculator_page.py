@@ -85,23 +85,40 @@ class LoanCalculatorPage(BasePage):
         #self.click(self.OK_BUTTON)
         #print("Clicked on the OK button")
 
-    def enter_term(self):
-        print("Will check the current value for the term")
-        term = self.driver.find_element(*self.TERM_FIELD).text
-        print("Current term: ", term)
-        if term == "240":
-            print("Term is 240 months, hence we will set it to 228 months (19 years)")
-            print("Will enter the term")
-            self.click(self.TERM_FIELD)
-            print("Will select 19 months")
-            time.sleep(1)
-            self.driver.execute_script("mobile: clickGesture", {"x": 151, "y": 1573})
-            print("Clicked on 'Select Term' - '19 months' - will click on the Save button")
-            self.click(self.SAVE_BUTTON)
-        elif term == "228":
-            print("Term is already at 228 months (19 years) - nothing to do")
+    def enter_term(self, term_length):
+        term_match = False
 
-    def calculate_equal_principal_payment_repayment_loan(self, loan_principle_amount, interest_percentage):
+        while term_match == False:
+            print("Will check the current value for the term")
+            term = self.driver.find_element(*self.TERM_FIELD).text
+            print("Current term visible on the app: ", term)
+
+            term = int(term)
+
+            if term == term_length:
+                print("The term length matches the selected term length in the app")
+                term_match = True
+            else:
+                if term_length > term:
+                    print("Will click on the Term (Months) field to change it")
+                    self.click(self.TERM_FIELD)
+                    print("Clicked on the Years field")
+                    time.sleep(2)
+                    self.driver.execute_script("mobile: clickGesture", {"x": 154, "y": 1880})
+                    print("Increased the month count by 1")
+                    self.click(self.SAVE_BUTTON)
+                    print("Clicked on the Save button")
+                if term_length < term:
+                    print("Will click on the Term (Months) field to change it")
+                    self.click(self.TERM_FIELD)
+                    print("Clicked on the Years field")
+                    time.sleep(2)
+                    self.driver.execute_script("mobile: clickGesture", {"x": 154, "y": 1568})
+                    print("Decreased the month count by 1")
+                    self.click(self.SAVE_BUTTON)
+                    print("Clicked on the Save button")
+
+    def calculate_equal_principal_payment_repayment_loan(self, loan_principle_amount, interest_percentage, interest_term):
         print("Will calculate the repayment loan")
 
         principle_payment_repayment_loan = False
@@ -120,16 +137,11 @@ class LoanCalculatorPage(BasePage):
 
         print("Will enter the interest")
         self.enter_interest(interest_percentage)
-        print("Entered the interest - will now enter the principle")
+        print("Entered the interest percentage - will now enter the interest term")
+        self.enter_term(interest_term)
+        print("Entered the interest term - will now enter the principle")
         self.enter_loan_principal(loan_principle_amount)
-        #self.click(self.OK_BUTTON)
-        #self.click(self.OK_BUTTON)
-        #print("Entered the interest - will click on the EQUAL button")
-        #self.click(self.EQUAL_BUTTON)
-        #print("Clicked on the EQUAL button")
-        #print("Entered the interest - will enter the term")
-        #self.enter_term()
-        print("Entered the principle - will capture the total interest")
+        print("Entered the loan principal - will now capture the total interest")
         return self.find(self.TOTAL_INTEREST).text.replace(",", "")
 
     def calculate_equal_total_payment_repayment_loan(self, loan_principle_amount, interest_percentage):
