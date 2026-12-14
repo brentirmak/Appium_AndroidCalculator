@@ -162,7 +162,7 @@ class LoanCalculatorPage(BasePage):
 
         return self.find(self.TOTAL_INTEREST).text.replace(",", "")
 
-    def calculate_bullet_payment_repayment_loan(self):
+    def calculate_bullet_payment_repayment_loan(self, loan_principle_amount):
         print("Will calculate the repayment loan")
 
         bullet_payment_repayment_loan = False
@@ -180,7 +180,7 @@ class LoanCalculatorPage(BasePage):
                 print("Performed a click - will check to see if we have the intended repayment method")
 
         print("Will enter the loan principle")
-        self.enter_loan_principal(100)
+        self.enter_loan_principal(loan_principle_amount)
         #print("Entered the loan principle - will now enter the interest")
         #self.enter_interest(5)
         #print("Entered the interest - will enter the term")
