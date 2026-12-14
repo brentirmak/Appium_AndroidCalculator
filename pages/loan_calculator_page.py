@@ -81,9 +81,6 @@ class LoanCalculatorPage(BasePage):
         self.click(self.CLEAR_BUTTON)
         self.enter_number(interest)
         print("Entered the interest percentage")
-        #print("Entered the interest percentage - will now click on the OK button")
-        #self.click(self.OK_BUTTON)
-        #print("Clicked on the OK button")
 
     def enter_term(self, term_length):
         term_match = False
@@ -144,7 +141,7 @@ class LoanCalculatorPage(BasePage):
         print("Entered the loan principal - will now capture the total interest")
         return self.find(self.TOTAL_INTEREST).text.replace(",", "")
 
-    def calculate_equal_total_payment_repayment_loan(self, loan_principle_amount, interest_percentage):
+    def calculate_equal_total_payment_repayment_loan(self, loan_principle_amount, interest_percentage, interest_term):
         print("Will calculate the repayment loan - selecting repayment method of 'Equal Total Payment'")
 
         total_payment_repayment_loan = False
@@ -166,20 +163,14 @@ class LoanCalculatorPage(BasePage):
 
         print("Will enter the interest")
         self.enter_interest(interest_percentage)
-        print("Entered the interest - will now enter the loan principle")
+        print("Entered the interest percentage - will now enter the interest term")
+        self.enter_term(interest_term)
+        print("Entered the interest term - will now enter the loan principle")
         self.enter_loan_principal(loan_principle_amount)
-        #self.click(self.OK_BUTTON)
-        #print("Entered the loan principle - will now enter the interest")
-        #self.enter_interest(5)
-        #print("Entered the interest - will click on the EQUAL button")
-        #self.click(self.EQUAL_BUTTON)
-        #print("Clicked on the EQUAL button")
-        #print("Entered the interest - will enter the term")
-        #self.enter_term()
         print("Entered the principle - will capture the total interest")
         return self.find(self.TOTAL_INTEREST).text.replace(",", "")
 
-    def calculate_bullet_payment_repayment_loan(self, loan_principle_amount, interest_percentage):
+    def calculate_bullet_payment_repayment_loan(self, loan_principle_amount, interest_percentage, interest_term):
         print("Will calculate the repayment loan")
 
         bullet_payment_repayment_loan = False
@@ -198,11 +189,9 @@ class LoanCalculatorPage(BasePage):
 
         print("Will enter the interest")
         self.enter_interest(interest_percentage)
-        print("Entered the interest - will now enter the loan principle")
+        print("Entered the interest percentage - will now enter the interest term")
+        self.enter_term(interest_term)
+        print("Entered the interest term - will now enter the loan principle")
         self.enter_loan_principal(loan_principle_amount)
-        #print("Entered the loan principle - will now enter the interest")
-        #self.enter_interest(5)
-        #print("Entered the interest - will enter the term")
-        #self.enter_term()
         print("Entered the principle - will capture the total interest")
         return self.find(self.TOTAL_INTEREST).text.replace(",", "")
