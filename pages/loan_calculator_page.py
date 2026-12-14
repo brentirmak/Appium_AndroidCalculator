@@ -202,7 +202,7 @@ class LoanCalculatorPage(BasePage):
         print("Will capture the total interest")
         return self.find(self.TOTAL_INTEREST).text
 
-    def calculate_equal_total_payment_repayment_loan(self):
+    def calculate_equal_total_payment_repayment_loan(self, loan_principle_amount):
         print("Will calculate the repayment loan - selecting repayment method of 'Equal Total Payment'")
 
         total_payment_repayment_loan = False
@@ -223,7 +223,7 @@ class LoanCalculatorPage(BasePage):
                 print("Performed a click - will check to see if we have the intended repayment method")
 
         print("'Equal Total Payment' selected - Will enter the loan principle")
-        self.enter_loan_principal(100)
+        self.enter_loan_principal(loan_principle_amount)
         #self.click(self.OK_BUTTON)
         #print("Entered the loan principle - will now enter the interest")
         #self.enter_interest(5)
