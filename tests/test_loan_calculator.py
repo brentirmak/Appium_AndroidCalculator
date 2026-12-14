@@ -30,12 +30,19 @@ def test_access_loan_calculator(driver):
 def test_perform_equal_principle_payment_loan_calculation1(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
     loan_principle_amount = 100
+    interest_percentage = 5
     expected_total_interest_amount = 50.21
+
+    side_menu = SideMenuPage(driver)
+    side_menu.go_home()
+    print("Will click on the side menu item for Loan Calculator")
+    side_menu.click_loan_calculator()
+    assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
 
     with appium_transaction("PerformEqualPrinciplePaymentLoanCalculation1"):
         try:
             print("Will calculate the loan")
-            output = float(loan_calculator_page.calculate_equal_principal_payment_repayment_loan(loan_principle_amount))
+            output = float(loan_calculator_page.calculate_equal_principal_payment_repayment_loan(loan_principle_amount, interest_percentage))
             print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
             assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
         except Exception:
@@ -48,11 +55,18 @@ def test_perform_equal_principle_payment_loan_calculation2(driver):
 
     loan_principle_amount = 850
     expected_total_interest_amount = 426.77
+    interest_percentage = 5
+
+    side_menu = SideMenuPage(driver)
+    side_menu.go_home()
+    print("Will click on the side menu item for Loan Calculator")
+    side_menu.click_loan_calculator()
+    assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
 
     with appium_transaction("PerformEqualPrinciplePaymentLoanCalculation2"):
         try:
             print("Will calculate the loan")
-            output = float(loan_calculator_page.calculate_equal_principal_payment_repayment_loan(loan_principle_amount))
+            output = float(loan_calculator_page.calculate_equal_principal_payment_repayment_loan(loan_principle_amount, interest_percentage))
             print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
             assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
         except Exception:
@@ -65,6 +79,7 @@ def test_perform_equal_total_payment_loan_calculation1(driver):
 
     loan_principle_amount = 1225
     expected_total_interest_amount = 715.27
+    interest_percentage = 5
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
@@ -75,7 +90,7 @@ def test_perform_equal_total_payment_loan_calculation1(driver):
     with appium_transaction("PerformEqualTotalPaymentLoanCalculation1"):
         try:
             print("Will calculate the loan")
-            output = float(loan_calculator_page.calculate_equal_total_payment_repayment_loan(loan_principle_amount))
+            output = float(loan_calculator_page.calculate_equal_total_payment_repayment_loan(loan_principle_amount, interest_percentage))
             print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
             assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
         except Exception:
@@ -88,6 +103,7 @@ def test_perform_equal_total_payment_loan_calculation2(driver):
 
     loan_principle_amount = 930125
     expected_total_interest_amount = 543094.20
+    interest_percentage = 5
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
@@ -98,7 +114,7 @@ def test_perform_equal_total_payment_loan_calculation2(driver):
     with appium_transaction("PerformEqualTotalPaymentLoanCalculation2"):
         try:
             print("Will calculate the loan")
-            output = float(loan_calculator_page.calculate_equal_total_payment_repayment_loan(loan_principle_amount))
+            output = float(loan_calculator_page.calculate_equal_total_payment_repayment_loan(loan_principle_amount, interest_percentage))
 
             print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
             assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
@@ -112,6 +128,7 @@ def test_perform_bullet_payment_loan_calculation1(driver):
 
     loan_principle_amount = 85
     expected_total_interest_amount = 85.0
+    interest_percentage = 5
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
@@ -122,7 +139,7 @@ def test_perform_bullet_payment_loan_calculation1(driver):
     with appium_transaction("PerformBulletPaymentLoanCalculation1"):
         try:
             print("Will calculate the loan")
-            output = float(loan_calculator_page.calculate_bullet_payment_repayment_loan(loan_principle_amount))
+            output = float(loan_calculator_page.calculate_bullet_payment_repayment_loan(loan_principle_amount, interest_percentage))
             print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
             assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
         except Exception:
@@ -135,6 +152,7 @@ def test_perform_bullet_payment_loan_calculation2(driver):
 
     loan_principle_amount = 3333
     expected_total_interest_amount = 3333.0
+    interest_percentage = 5
 
     side_menu = SideMenuPage(driver)
     side_menu.go_home()
@@ -145,7 +163,7 @@ def test_perform_bullet_payment_loan_calculation2(driver):
     with appium_transaction("PerformBulletPaymentLoanCalculation2"):
         try:
             print("Will calculate the loan")
-            output = float(loan_calculator_page.calculate_bullet_payment_repayment_loan(loan_principle_amount))
+            output = float(loan_calculator_page.calculate_bullet_payment_repayment_loan(loan_principle_amount, interest_percentage))
             print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
             assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
         except Exception:
