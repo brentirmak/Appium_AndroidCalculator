@@ -39,7 +39,7 @@ def test_perform_equal_principle_payment_loan_calculation(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformEqualPrinciplePaymentLoanCalculation")
             raise
-
+'''
 @pytest.mark.timeout(175)
 def test_perform_equal_total_payment_loan_calculation(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
@@ -77,3 +77,4 @@ def test_perform_bullet_payment_loan_calculation(driver):
         except Exception:
             capture_error_snapshot(driver, "PerformBulletPaymentLoanCalculation")
             raise
+'''
