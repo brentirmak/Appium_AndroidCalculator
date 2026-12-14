@@ -200,7 +200,7 @@ class LoanCalculatorPage(BasePage):
         #print("Entered the interest - will enter the term")
         #self.enter_term()
         print("Will capture the total interest")
-        return self.find(self.TOTAL_INTEREST).text
+        return self.find(self.TOTAL_INTEREST).text.replace(",", "")
 
     def calculate_equal_total_payment_repayment_loan(self, loan_principle_amount):
         print("Will calculate the repayment loan - selecting repayment method of 'Equal Total Payment'")
@@ -233,8 +233,7 @@ class LoanCalculatorPage(BasePage):
         #print("Entered the interest - will enter the term")
         #self.enter_term()
 
-        return self.find(self.TOTAL_INTEREST).text
-
+        return self.find(self.TOTAL_INTEREST).text.replace(",", "")
 
     def calculate_bullet_payment_repayment_loan(self):
         print("Will calculate the repayment loan")
@@ -260,4 +259,4 @@ class LoanCalculatorPage(BasePage):
         #print("Entered the interest - will enter the term")
         #self.enter_term()
 
-        return self.find(self.TOTAL_INTEREST).text
+        return self.find(self.TOTAL_INTEREST).text.replace(",", "")
