@@ -5,11 +5,8 @@ import time
 class LoanCalculatorPage(BasePage):
 
     HOME_ICON_LOAN_CALC = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("Loan Calculator")')
-    # Loan
-    #HEADER = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/tv_title")')
+
     HEADER = (AppiumBy.XPATH, '//android.widget.TextView[@text="Loan"]')
-    # expect(self.HEADER).to_have_text("Loan")
-    # Repayment Method
     REPAYMENT_METHOD_FIELD = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/btn_pick_payment")')
 
     NUM0 = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_num_0"]')
@@ -28,15 +25,10 @@ class LoanCalculatorPage(BasePage):
     OK_BUTTON = (AppiumBy.XPATH, '//android.widget.ImageView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_ok"]')
     SAVE_BUTTON = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/btn_save")')
 
-    # Loan Principle
     LOAN_PRINCIPLE_FIELD = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/et_loan_principal")')
-    # Interest
     INTEREST_FIELD = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/et_loan_interest")')
-    # Term
     TERM_FIELD = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/btn_pick_month")')
-    # Total Interest
     TOTAL_INTEREST = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/tv_result_total_interest")')
-    # Total Payment
     TOTAL_PAYMENT = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/tv_result_total_payment")')
 
     def open_from_home(self):
@@ -196,4 +188,4 @@ class LoanCalculatorPage(BasePage):
         print("Entered the interest term - will now enter the loan principle")
         self.enter_loan_principal(loan_principle_amount)
         print("Entered the principle - will capture the total interest")
-        return self.find(self.TOTAL_INTEREST).text.replace(",", "")
+        return self.find(self.TOTAL_PAYMENT).text.replace(",", ""), self.find(self.TOTAL_INTEREST).text.replace(",", "")
