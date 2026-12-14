@@ -29,13 +29,15 @@ def test_access_loan_calculator(driver):
 @pytest.mark.timeout(175)
 def test_perform_equal_principle_payment_loan_calculation(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
+    loan_principle_amount = 100
+    expected_total_interest_amount = 50.21
 
     with appium_transaction("PerformEqualPrinciplePaymentLoanCalculation"):
         try:
             print("Will calculate the loan")
-            output = loan_calculator_page.calculate_equal_principal_payment_repayment_loan()
-            print("Calculated the loan - will confirm it's 50.21")
-            assert output == "50.21", f"Expected 50.21 but got {output}"
+            output = float(loan_calculator_page.calculate_equal_principal_payment_repayment_loan(loan_principle_amount))
+            print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
+            assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
         except Exception:
             capture_error_snapshot(driver, "PerformEqualPrinciplePaymentLoanCalculation")
             raise
