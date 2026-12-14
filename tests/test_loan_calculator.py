@@ -58,7 +58,6 @@ def test_perform_equal_principle_payment_loan_calculation1(driver):
             capture_error_snapshot(driver, "PerformEqualPrinciplePaymentLoanCalculation1")
             raise
 
-'''
 @pytest.mark.timeout(175)
 def test_perform_equal_principle_payment_loan_calculation2(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
@@ -66,6 +65,7 @@ def test_perform_equal_principle_payment_loan_calculation2(driver):
     loan_principle_amount = 650000
     interest_percentage = 7.5
     interest_term = 240
+    expected_total_payment_amount = 1139531.25
     expected_total_interest_amount = 489531.25
 
     side_menu = SideMenuPage(driver)
@@ -77,9 +77,15 @@ def test_perform_equal_principle_payment_loan_calculation2(driver):
     with appium_transaction("PerformEqualPrinciplePaymentLoanCalculation2"):
         try:
             print("Will calculate the loan")
-            output = float(loan_calculator_page.calculate_equal_principal_payment_repayment_loan(loan_principle_amount, interest_percentage, interest_term))
-            print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
-            assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
+            total_payment, total_interest = loan_calculator_page.calculate_equal_principal_payment_repayment_loan(loan_principle_amount, interest_percentage, interest_term)
+
+            total_payment = float(total_payment)
+            total_interest = float(total_interest)
+
+            print(f"Calculated the total loan payment - will confirm it's {expected_total_payment_amount}")
+            assert total_payment == expected_total_payment_amount, f"Expected {expected_total_payment_amount} but got {total_payment}"
+            print(f"Calculated the total loan interest - will confirm it's {expected_total_interest_amount}")
+            assert total_interest == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {total_interest}"
         except Exception:
             capture_error_snapshot(driver, "PerformEqualPrinciplePaymentLoanCalculation2")
             raise
@@ -91,6 +97,7 @@ def test_perform_equal_total_payment_loan_calculation1(driver):
     loan_principle_amount = 10000
     interest_percentage = 3.75
     interest_term = 288
+    expected_total_payment_amount = 15180.67
     expected_total_interest_amount = 5180.67
 
     side_menu = SideMenuPage(driver)
@@ -102,9 +109,15 @@ def test_perform_equal_total_payment_loan_calculation1(driver):
     with appium_transaction("PerformEqualTotalPaymentLoanCalculation1"):
         try:
             print("Will calculate the loan")
-            output = float(loan_calculator_page.calculate_equal_total_payment_repayment_loan(loan_principle_amount, interest_percentage, interest_term))
-            print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
-            assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
+            total_payment, total_interest  = loan_calculator_page.calculate_equal_total_payment_repayment_loan(loan_principle_amount, interest_percentage, interest_term)
+
+            total_payment = float(total_payment)
+            total_interest = float(total_interest)
+
+            print(f"Calculated the total loan payment - will confirm it's {expected_total_payment_amount}")
+            assert total_payment == expected_total_payment_amount, f"Expected {expected_total_payment_amount} but got {total_payment}"
+            print(f"Calculated the total loan interest - will confirm it's {expected_total_interest_amount}")
+            assert total_interest == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {total_interest}"
         except Exception:
             capture_error_snapshot(driver, "PerformEqualTotalPaymentLoanCalculation1")
             raise
@@ -116,6 +129,7 @@ def test_perform_equal_total_payment_loan_calculation2(driver):
     loan_principle_amount = 3690
     interest_percentage = 7
     interest_term = 312
+    expected_total_payment_amount = 8022.55
     expected_total_interest_amount = 4332.55
 
     side_menu = SideMenuPage(driver)
@@ -127,14 +141,19 @@ def test_perform_equal_total_payment_loan_calculation2(driver):
     with appium_transaction("PerformEqualTotalPaymentLoanCalculation2"):
         try:
             print("Will calculate the loan")
-            output = float(loan_calculator_page.calculate_equal_total_payment_repayment_loan(loan_principle_amount, interest_percentage, interest_term))
+            total_payment, total_interest  = loan_calculator_page.calculate_equal_total_payment_repayment_loan(loan_principle_amount, interest_percentage, interest_term)
 
-            print(f"Calculated the loan - will confirm it's {expected_total_interest_amount}")
-            assert output == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {output}"
+            total_payment = float(total_payment)
+            total_interest = float(total_interest)
+
+            print(f"Calculated the total loan payment - will confirm it's {expected_total_payment_amount}")
+            assert total_payment == expected_total_payment_amount, f"Expected {expected_total_payment_amount} but got {total_payment}"
+            print(f"Calculated the total loan interest - will confirm it's {expected_total_interest_amount}")
+            assert total_interest == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {total_interest}"
         except Exception:
             capture_error_snapshot(driver, "PerformEqualTotalPaymentLoanCalculation2")
             raise
-
+'''
 @pytest.mark.timeout(175)
 def test_perform_bullet_payment_loan_calculation1(driver):
     loan_calculator_page = LoanCalculatorPage(driver)

@@ -170,7 +170,7 @@ class LoanCalculatorPage(BasePage):
         print("Entered the interest term - will now enter the loan principle")
         self.enter_loan_principal(loan_principle_amount)
         print("Entered the principle - will capture the total interest")
-        return self.find(self.TOTAL_INTEREST).text.replace(",", "")
+        return self.find(self.TOTAL_PAYMENT).text.replace(",", ""), self.find(self.TOTAL_INTEREST).text.replace(",", "")
 
     def calculate_bullet_payment_repayment_loan(self, loan_principle_amount, interest_percentage, interest_term):
         print("Will calculate the repayment loan")
