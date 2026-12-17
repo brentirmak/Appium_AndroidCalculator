@@ -91,6 +91,38 @@ def test_perform_equal_principle_payment_loan_calculation2(driver):
             raise
 
 @pytest.mark.timeout(175)
+def test_perform_equal_principle_payment_loan_calculation3(driver):
+    loan_calculator_page = LoanCalculatorPage(driver)
+
+    loan_principle_amount = 888411
+    interest_percentage = 3
+    interest_term = 360
+    expected_total_payment_amount = 1289306.46
+    expected_total_interest_amount = 400895.46
+
+    side_menu = SideMenuPage(driver)
+    side_menu.go_home()
+    print("Will click on the side menu item for Loan Calculator")
+    side_menu.click_loan_calculator()
+    assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
+
+    with appium_transaction("PerformEqualPrinciplePaymentLoanCalculation3"):
+        try:
+            print("Will calculate the loan")
+            total_payment, total_interest = loan_calculator_page.calculate_equal_principal_payment_repayment_loan(loan_principle_amount, interest_percentage, interest_term)
+
+            total_payment = float(total_payment)
+            total_interest = float(total_interest)
+
+            print(f"Calculated the total loan payment - will confirm it's {expected_total_payment_amount}")
+            assert total_payment == expected_total_payment_amount, f"Expected {expected_total_payment_amount} but got {total_payment}"
+            print(f"Calculated the total loan interest - will confirm it's {expected_total_interest_amount}")
+            assert total_interest == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {total_interest}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformEqualPrinciplePaymentLoanCalculation3")
+            raise
+
+@pytest.mark.timeout(175)
 def test_perform_equal_total_payment_loan_calculation1(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
 
@@ -155,6 +187,38 @@ def test_perform_equal_total_payment_loan_calculation2(driver):
             raise
 
 @pytest.mark.timeout(175)
+def test_perform_equal_total_payment_loan_calculation3(driver):
+    loan_calculator_page = LoanCalculatorPage(driver)
+
+    loan_principle_amount = 1780250
+    interest_percentage = 12.5
+    interest_term = 360
+    expected_total_payment_amount = 6839948.27
+    expected_total_interest_amount = 5059698.27
+
+    side_menu = SideMenuPage(driver)
+    side_menu.go_home()
+    print("Will click on the side menu item for Loan Calculator")
+    side_menu.click_loan_calculator()
+    assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
+
+    with appium_transaction("PerformEqualTotalPaymentLoanCalculation3"):
+        try:
+            print("Will calculate the loan")
+            total_payment, total_interest = loan_calculator_page.calculate_equal_total_payment_repayment_loan(loan_principle_amount, interest_percentage, interest_term)
+
+            total_payment = float(total_payment)
+            total_interest = float(total_interest)
+
+            print(f"Calculated the total loan payment - will confirm it's {expected_total_payment_amount}")
+            assert total_payment == expected_total_payment_amount, f"Expected {expected_total_payment_amount} but got {total_payment}"
+            print(f"Calculated the total loan interest - will confirm it's {expected_total_interest_amount}")
+            assert total_interest == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {total_interest}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformEqualTotalPaymentLoanCalculation3")
+            raise
+
+@pytest.mark.timeout(175)
 def test_perform_bullet_payment_loan_calculation1(driver):
     loan_calculator_page = LoanCalculatorPage(driver)
 
@@ -216,4 +280,36 @@ def test_perform_bullet_payment_loan_calculation2(driver):
             assert total_interest == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {total_interest}"
         except Exception:
             capture_error_snapshot(driver, "PerformBulletPaymentLoanCalculation2")
+            raise
+
+@pytest.mark.timeout(175)
+def test_perform_bullet_payment_loan_calculation3(driver):
+    loan_calculator_page = LoanCalculatorPage(driver)
+
+    loan_principle_amount = 50999
+    interest_percentage = 7.25
+    interest_term = 312
+    expected_total_payment_amount = 147132.12
+    expected_total_interest_amount = 96133.12
+
+    side_menu = SideMenuPage(driver)
+    side_menu.go_home()
+    print("Will click on the side menu item for Loan Calculator")
+    side_menu.click_loan_calculator()
+    assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
+
+    with appium_transaction("PerformBulletPaymentLoanCalculation3"):
+        try:
+            print("Will calculate the loan")
+            total_payment, total_interest = loan_calculator_page.calculate_bullet_payment_repayment_loan(loan_principle_amount, interest_percentage, interest_term)
+
+            total_payment = float(total_payment)
+            total_interest = float(total_interest)
+
+            print(f"Calculated the total loan payment - will confirm it's {expected_total_payment_amount}")
+            assert total_payment == expected_total_payment_amount, f"Expected {expected_total_payment_amount} but got {total_payment}"
+            print(f"Calculated the total loan interest - will confirm it's {expected_total_interest_amount}")
+            assert total_interest == expected_total_interest_amount, f"Expected {expected_total_interest_amount} but got {total_interest}"
+        except Exception:
+            capture_error_snapshot(driver, "PerformBulletPaymentLoanCalculation3")
             raise
