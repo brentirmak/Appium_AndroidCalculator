@@ -72,5 +72,5 @@ class TipCalculatorPage(BasePage):
         print("Entered the tip value in to the tip field - will click on the '=' icon")
         self.click(self.EQUAL_BTN)
         print("Clicked on the Equal button - will capture the output")
-        return self.find(self.OUTPUT).text
+        return float(self.find(self.OUTPUT).text)
 
