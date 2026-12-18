@@ -160,7 +160,3 @@ class BMICalculatorPage(BasePage):
         print("Will click on the Back button")
         self.click(self.BACK_BUTTON)
         print("Clicked on the Back button")
-
-
-
-

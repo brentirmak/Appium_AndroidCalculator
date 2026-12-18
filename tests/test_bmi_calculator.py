@@ -1,5 +1,4 @@
 import pytest
-import time
 from pages.side_menu_page import SideMenuPage
 from pages.home_page import HomePage
 from pages.bmi_calculator_page import BMICalculatorPage
@@ -27,82 +26,125 @@ def test_access_bmi_calculator(driver):
 def test_perform_bmi_calculation1(driver):
     bmi_calculator = BMICalculatorPage(driver)
 
+    test_data_weight_in_kg = 125
+    test_data_height_in_cm = 190
+    test_data_age = 38
+    test_data_gender = "Male"
+    expected_bmi_category_value = "Obese Class I"
+    expected_bmi_value = "34.63"
+
     with appium_transaction("Perform BMI Calculation1"):
-        bmi_calculator.enter_weight_in_kg(125)
-        bmi_calculator.enter_height_in_cm(190)
-        bmi_calculator.enter_age(38)
-        bmi_calculator.select_gender("Male")
+        bmi_calculator.enter_weight_in_kg(test_data_weight_in_kg)
+        bmi_calculator.enter_height_in_cm(test_data_height_in_cm)
+        bmi_calculator.enter_age(test_data_age)
+        bmi_calculator.select_gender(test_data_gender)
         bmi_value, bmi_category_value = bmi_calculator.click_calculate_button()
-        assert ("34.63" in bmi_value) or ("34.63" in bmi_value), f"Expected 34.63 but got {bmi_value}"
-        assert ("Obese Class I" in bmi_category_value) or ("Obese Class I" in bmi_category_value), f"Expected Obese Class I but got {bmi_category_value}"
+        assert (expected_bmi_value in bmi_value) or (expected_bmi_value in bmi_value), f"Expected {expected_bmi_value} but got {bmi_value}"
+        assert (expected_bmi_category_value in bmi_category_value) or (expected_bmi_category_value in bmi_category_value), f"Expected {expected_bmi_category_value} but got {bmi_category_value}"
 
 @pytest.mark.timeout(175)
 def test_perform_bmi_calculation2(driver):
     bmi_calculator = BMICalculatorPage(driver)
 
+    test_data_weight_in_kg = 54
+    test_data_height_in_cm = 167
+    test_data_age = 21
+    test_data_gender = "Female"
+    expected_bmi_category_value = "Normal"
+    expected_bmi_value = "19.36"
+
     with appium_transaction("Perform BMI Calculation2"):
         bmi_calculator.click_back_button()
-        bmi_calculator.enter_weight_in_kg(54)
-        bmi_calculator.enter_height_in_cm(167)
-        bmi_calculator.enter_age(21)
-        bmi_calculator.select_gender("Female")
+        bmi_calculator.enter_weight_in_kg(test_data_weight_in_kg)
+        bmi_calculator.enter_height_in_cm(test_data_height_in_cm)
+        bmi_calculator.enter_age(test_data_age)
+        bmi_calculator.select_gender(test_data_gender)
         bmi_value, bmi_category_value = bmi_calculator.click_calculate_button()
-        assert ("19.36" in bmi_value) or ("19.36" in bmi_value), f"Expected 19.36 but got {bmi_value}"
-        assert ("Normal" in bmi_category_value) or ("Normal" in bmi_category_value), f"Expected Normal but got {bmi_category_value}"
+        assert (expected_bmi_value in bmi_value) or (expected_bmi_value in bmi_value), f"Expected {expected_bmi_value} but got {bmi_value}"
+        assert (expected_bmi_category_value in bmi_category_value) or (expected_bmi_category_value in bmi_category_value), f"Expected {expected_bmi_category_value} but got {bmi_category_value}"
 
 @pytest.mark.timeout(175)
 def test_perform_bmi_calculation3(driver):
     bmi_calculator = BMICalculatorPage(driver)
 
+    test_data_weight_in_kg = 91
+    test_data_height_in_cm = 157
+    test_data_age = 23
+    test_data_gender = "Female"
+    expected_bmi_category_value = "Obese Class II"
+    expected_bmi_value = "36.92"
+
     with appium_transaction("Perform BMI Calculation3"):
         bmi_calculator.click_back_button()
-        bmi_calculator.enter_weight_in_kg(91)
-        bmi_calculator.enter_height_in_cm(157)
-        bmi_calculator.enter_age(23)
-        bmi_calculator.select_gender("Female")
+        bmi_calculator.enter_weight_in_kg(test_data_weight_in_kg)
+        bmi_calculator.enter_height_in_cm(test_data_height_in_cm)
+        bmi_calculator.enter_age(test_data_age)
+        bmi_calculator.select_gender(test_data_gender)
         bmi_value, bmi_category_value = bmi_calculator.click_calculate_button()
-        assert ("36.92" in bmi_value) or ("36.92" in bmi_value), f"Expected 36.92 but got {bmi_value}"
-        assert ("Obese Class II" in bmi_category_value) or ("Obese Class II" in bmi_category_value), f"Expected Obese Class II but got {bmi_category_value}"
+        assert (expected_bmi_value in bmi_value) or (expected_bmi_value in bmi_value), f"Expected {expected_bmi_value} but got {bmi_value}"
+        assert (expected_bmi_category_value in bmi_category_value) or (expected_bmi_category_value in bmi_category_value), f"Expected {expected_bmi_category_value} but got {bmi_category_value}"
 
 @pytest.mark.timeout(175)
 def test_perform_bmi_calculation4(driver):
     bmi_calculator = BMICalculatorPage(driver)
 
+    test_data_weight_in_kg = 65
+    test_data_height_in_cm = 195
+    test_data_age = 25
+    test_data_gender = "Male"
+    expected_bmi_category_value = "Underweight"
+    expected_bmi_value = "17.09"
+
     with appium_transaction("Perform BMI Calculation4"):
         bmi_calculator.click_back_button()
-        bmi_calculator.enter_weight_in_kg(65)
-        bmi_calculator.enter_height_in_cm(195)
-        bmi_calculator.enter_age(25)
-        bmi_calculator.select_gender("Male")
+        bmi_calculator.enter_weight_in_kg(test_data_weight_in_kg)
+        bmi_calculator.enter_height_in_cm(test_data_height_in_cm)
+        bmi_calculator.enter_age(test_data_age)
+        bmi_calculator.select_gender(test_data_gender)
         bmi_value, bmi_category_value = bmi_calculator.click_calculate_button()
-        assert ("17.09" in bmi_value) or ("17.09" in bmi_value), f"Expected 17.09 but got {bmi_value}"
-        assert ("Underweight" in bmi_category_value) or ("Underweight" in bmi_category_value), f"Expected Underweight but got {bmi_category_value}"
-
+        assert (expected_bmi_value in bmi_value) or (expected_bmi_value in bmi_value), f"Expected {expected_bmi_value} but got {bmi_value}"
+        assert (expected_bmi_category_value in bmi_category_value) or (expected_bmi_category_value in bmi_category_value), f"Expected {expected_bmi_category_value} but got {bmi_category_value}"
 
 @pytest.mark.timeout(175)
 def test_perform_bmi_calculation5(driver):
     bmi_calculator = BMICalculatorPage(driver)
 
+    test_data_weight_in_lbs = 250
+    test_data_height_in_ft = 5
+    test_data_height_in_inches = 6
+    test_data_age = 40
+    test_data_gender = "Male"
+    expected_bmi_category_value = "Obese Class III"
+    expected_bmi_value = "40.35"
+
     with appium_transaction("Perform BMI Calculation5"):
         bmi_calculator.click_back_button()
-        bmi_calculator.enter_weight_in_lb(250)
-        bmi_calculator.enter_height_in_ft_in(5,6)
-        bmi_calculator.enter_age(40)
-        bmi_calculator.select_gender("Male")
+        bmi_calculator.enter_weight_in_lb(test_data_weight_in_lbs)
+        bmi_calculator.enter_height_in_ft_in(test_data_height_in_ft,test_data_height_in_inches)
+        bmi_calculator.enter_age(test_data_age)
+        bmi_calculator.select_gender(test_data_gender)
         bmi_value, bmi_category_value = bmi_calculator.click_calculate_button()
-        assert ("40.35" in bmi_value) or ("40.35" in bmi_value), f"Expected 40.35 but got {bmi_value}"
-        assert ("Obese Class III" in bmi_category_value) or ("Obese Class III" in bmi_category_value), f"Expected Obese Class III but got {bmi_category_value}"
+        assert (expected_bmi_value in bmi_value) or (expected_bmi_value in bmi_value), f"Expected {expected_bmi_value} but got {bmi_value}"
+        assert (expected_bmi_category_value in bmi_category_value) or (expected_bmi_category_value in bmi_category_value), f"Expected {expected_bmi_category_value} but got {bmi_category_value}"
 
 @pytest.mark.timeout(175)
 def test_perform_bmi_calculation6(driver):
     bmi_calculator = BMICalculatorPage(driver)
 
+    test_data_weight_in_kg = 50
+    test_data_height_in_ft = 5
+    test_data_height_in_inches = 4
+    test_data_age = 20
+    test_data_gender = "Female"
+    expected_bmi_category_value = "Normal"
+    expected_bmi_value = "18.92"
+
     with appium_transaction("Perform BMI Calculation6"):
         bmi_calculator.click_back_button()
-        bmi_calculator.enter_weight_in_kg(50)
-        bmi_calculator.enter_height_in_ft_in(5,4)
-        bmi_calculator.enter_age(20)
-        bmi_calculator.select_gender("Female")
+        bmi_calculator.enter_weight_in_kg(test_data_weight_in_kg)
+        bmi_calculator.enter_height_in_ft_in(test_data_height_in_ft,test_data_height_in_inches)
+        bmi_calculator.enter_age(test_data_age)
+        bmi_calculator.select_gender(test_data_gender)
         bmi_value, bmi_category_value = bmi_calculator.click_calculate_button()
-        assert ("18.92" in bmi_value) or ("18.92" in bmi_value), f"Expected 18.92 but got {bmi_value}"
-        assert ("Normal" in bmi_category_value) or ("Normal" in bmi_category_value), f"Expected Normal but got {bmi_category_value}"
+        assert (expected_bmi_value in bmi_value) or (expected_bmi_value in bmi_value), f"Expected {expected_bmi_value} but got {bmi_value}"
+        assert (expected_bmi_category_value in bmi_category_value) or (expected_bmi_category_value in bmi_category_value), f"Expected {expected_bmi_category_value} but got {bmi_category_value}"
