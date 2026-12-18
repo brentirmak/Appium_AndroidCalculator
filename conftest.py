@@ -474,12 +474,6 @@ def pytest_runtest_makereport(item, call):
         else:
             status = "FAIL"
 
-        duration = f"{report.duration:.2f}s"
-        transaction = getattr(item, "transaction_name", None)
-
-        if transaction:
-            _store(test_name, transaction, status, duration, current_timestamp)
-
     elif report.when == "teardown" and report.failed:
         # e.g. the session-scoped driver fixture failing during final cleanup
         _record_failure(item, report)
