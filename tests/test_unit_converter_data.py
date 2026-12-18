@@ -4,7 +4,6 @@ Still need to implement mm and dm conversions
 '''
 
 import pytest
-import time
 from pages.side_menu_page import SideMenuPage
 from pages.home_page import HomePage
 from pages.unit_converter_page import UnitConverterPage
@@ -34,612 +33,85 @@ def test_access_unit_converter(driver):
         conversion_type = unit_converter_page.get_conversion_type()
         assert conversion_type == "Data", f"Expected 'Data' but got '{conversion_type}'"
 
-############################################################################################
-# GB
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_gb_to_mb_conversion1(driver):
+@pytest.mark.parametrize(
+    "test_data_from_unit, test_data_from_value, test_data_to_value, expected_value, transaction_suffix",
+    [
+        ("GB", "325", "MB", "332,800","(1)"),("GB", "9.5", "MB", "9,728","(2)"),
+        ("GB", "0.005", "B", "5,368,709.12","(1)"),("GB", "0.00037", "B", "397,284.47488","(2)"),
+        ("GB", "6", "KB", "6,291,456","(1)"),("GB", "0.3", "KB", "314,572.8","(2)"),
+        ("GB", "7796", "TB", "7.61328","(1)"),("GB", "8888.11", "TB", "8.67979","(2)"),
+        ("GB", "0.004", "b", "34,359,738.368","(1)"),("GB", "0.00000555", "b", "47,674.13699","(2)"),
+        ("MB", "1000", "GB", "0.97656","(1)"),("MB", "35000", "GB", "34.17969","(2)"),
+        ("MB", "0.75", "B", "786,432","(1)"),("MB", "39", "B", "40,894,464","(2)"),
+        ("MB", "0.06", "KB", "61.44","(1)"),("MB", "8.77", "KB", "8,980.48","(2)"),
+        ("MB", "100000", "TB", "0.095367","(1)"),("MB", "2500", "TB", "0.0023842","(2)"),
+        ("MB", "6666", "b", "55,918,460,928","(1)"),("MB", "0.0009", "b", "7,549.7472","(2)"),
+        ("B", "963258742", "GB", "0.8971","(1)"),("B", "5555555555", "GB", "5.17401","(2)"),
+        ("B", "159357", "MB", "0.15197","(1)"),("B", "8500000", "MB", "8.10623","(2)"),
+        ("B", "250", "KB", "0.24414","(1)"),("B", "450000", "KB", "439.45313","(2)"),
+        ("B", "125000000000", "TB", "0.11369","(1)"),("B", "85000000", "TB", "0.000077307","(2)"),
+        ("B", "23", "b", "184","(1)"),("B", "250.999", "b", "2,007.992","(2)"),
+        ("KB", "850000", "GB", "0.81062","(1)"),("KB", "33333333", "GB", "31.78914","(2)"),
+        ("KB", "325000", "MB", "317.38281","(1)"),("KB", "0.999", "MB", "0.00097559","(2)"),
+        ("KB", "611", "B", "625,664","(1)"),("KB", "0.71", "B", "727.04","(2)"),
+        ("KB", "2224843", "TB", "0.002072","(1)"),("KB", "5000000000", "TB", "4.65661","(2)"),
+        ("KB", "842", "b", "6,897,664","(1)"),("KB", "0.005", "b", "40.96","(2)"),
+        ("TB", "100", "GB", "102,400","(1)"),("TB", "0.25", "GB", "256","(2)"),
+        ("TB", "525", "MB", "550,502,400","(1)"),("TB", "0.88", "MB", "922,746.88","(2)"),
+        ("TB", "0.003", "B", "3,298,534,883.328","(1)"),("TB", "0.000003", "B", "3,298,534.88333","(2)"),
+        ("TB", "0.000002", "KB", "2,147.48365","(1)"),("TB", "0.0005", "KB", "536,870.912","(2)"),
+        ("TB", "0.000006", "b", "52,776,558.13325","(1)"),("TB", "0.0009", "b", "7,916,483,719.9872","(2)"),
+        ("b", "20000000", "GB", "0.0023283","(1)"),("b", "888888888", "GB", "0.10348","(2)"),
+        ("b", "645321", "MB", "0.076928","(1)"),("b", "10000000", "MB", "1.19209","(2)"),
+        ("b", "1250", "B", "156.25","(1)"),("b", "22222", "B", "2,777.75","(2)"),
+        ("b", "1000055", "KB", "122.077026","(1)"),("b", "235894", "KB", "28.79565","(2)"),
+        ("b", "10000000000", "TB", "0.0011369","(1)"),("b", "525000000", "TB", "0.000059686","(2)"),
+    ],
+    ids=[
+        "GB_to_MB(1)","GB_to_MB(2)",
+        "GB_to_B(1)","GB_to_B(2)",
+        "GB_to_KB(1)","GB_to_KB(2)",
+        "GB_to_TB(1)","GB_to_TB(2)",
+        "GB_to_b(1)","GB_to_b(2)",
+        "MB_to_GB(1)","MB_to_GB(2)",
+        "MB_to_B(1)","MB_to_B(2)",
+        "MB_to_KB(1)","MB_to_KB(2)",
+        "MB_to_TB(1)","MB_to_TB(2)",
+        "MB_to_b(1)","MB_to_b(2)",
+        "B_to_GB(1)","B_to_GB(2)",
+        "B_to_MB(1)","B_to_MB(2)",
+        "B_to_KB(1)","B_to_KB(2)",
+        "B_to_TB(1)","B_to_TB(2)",
+        "B_to_b(1)","B_to_b(2)",
+        "KB_to_GB(1)","KB_to_GB(2)",
+        "KB_to_MB(1)","KB_to_MB(2)",
+        "KB_to_B(1)","KB_to_B(2)",
+        "KB_to_TB(1)","KB_to_TB(2)",
+        "KB_to_b(1)","KB_to_b(2)",
+        "TB_to_GB(1)","TB_to_GB(2)",
+        "TB_to_MB(1)","TB_to_MB(2)",
+        "TB_to_B(1)","TB_to_B(2)",
+        "TB_to_KB(1)","TB_to_KB(2)",
+        "TB_to_b(1)","TB_to_b(2)",
+        "b_to_GB(1)","b_to_GB(2)",
+        "b_to_MB(1)","b_to_MB(2)",
+        "b_to_B(1)","b_to_B(2)",
+        "b_to_KB(1)","b_to_KB(2)",
+        "b_to_TB(1)","b_to_TB(2)",
+    ]
+)
+
+def test_convert_data(driver,test_data_from_unit,test_data_from_value,test_data_to_value,expected_value, transaction_suffix):
     unit_converter_page = UnitConverterPage(driver)
 
-    with appium_transaction("Perform GBToMB Conversion1"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("GB","325","MB")
-        print("Calculated the data conversion - will confirm it's 332,800 MB")
-        assert output == "332,800", f"Expected 332,800 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_gb_to_mb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform GBToMB Conversion2"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("GB","9.5","MB")
-        print("Calculated the data conversion - will confirm it's 9,728 MB")
-        assert output == "9,728", f"Expected 9,728 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_gb_to_b_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform GBToB Conversion1"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("GB","0.005","B")
-        print("Calculated the data conversion - will confirm it's 5,368,709.12 B")
-        assert output == "5,368,709.12", f"Expected 5,368,709.12 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_gb_to_b_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform GBToB Conversion2"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("GB","0.00037","B")
-        print("Calculated the data conversion - will confirm it's 397,284.47488 B")
-        assert output == "397,284.47488", f"Expected 397,284.47488 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_gb_to_kb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform GBToKB Conversion1"):
-        print("Will calculate the data in KB")
-        output = unit_converter_page.convert_data("GB","6","KB")
-        print("Calculated the data conversion - will confirm it's 6,291,456 KB")
-        assert output == "6,291,456", f"Expected 6,291,456 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_gb_to_kb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform GBToKB Conversion2"):
-        print("Will calculate the data in KB")
-        output = unit_converter_page.convert_data("GB","0.3","KB")
-        print("Calculated the data conversion - will confirm it's 314,572.8 KB")
-        assert output == "314,572.8", f"Expected 314,572.8 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_gb_to_tb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform GBToTB Conversion1"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("GB","7796","TB")
-        print("Calculated the data conversion - will confirm it's 7.61328 TB")
-        assert output == "7.61328", f"Expected 7.61328 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_gb_to_tb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform GBToTB Conversion2"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("GB","8888.11","TB")
-        print("Calculated the data conversion - will confirm it's 8.67979 TB")
-        assert output == "8.67979", f"Expected 8.67979 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_gb_to_bit_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform GBTobit Conversion1"):
-        print("Will calculate the data in bit")
-        output = unit_converter_page.convert_data("GB","0.004","b")
-        print("Calculated the data conversion - will confirm it's 34,359,738.368 bit")
-        assert output == "34,359,738.368", f"Expected 34,359,738.368 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_gb_to_bit_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform GBTobit Conversion2"):
-        print("Will calculate the data in bit")
-        output = unit_converter_page.convert_data("GB","0.00000555","b")
-        print("Calculated the data conversion - will confirm it's 47,674.13699 bit")
-        assert output == "47,674.13699", f"Expected 47,674.13699 but got {output}"
-
-############################################################################################
-# MB
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_mb_to_gb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToGB Conversion1"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("MB","1000","GB")
-        print("Calculated the data conversion - will confirm it's 0.97656 GB")
-        assert output == "0.97656", f"Expected 0.97656 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_mb_to_gb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToGB Conversion2"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("MB","35000","GB")
-        print("Calculated the data conversion - will confirm it's 34.17969 GB")
-        assert output == "34.17969", f"Expected 34.17969 but got {output}"
-
-def test_perform_mb_to_b_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToB Conversion1"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("MB","0.75","B")
-        print("Calculated the data conversion - will confirm it's 786,432 B")
-        assert output == "786,432", f"Expected 786,432 but got {output}"
-
-def test_perform_mb_to_b_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToB Conversion2"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("MB","39","B")
-        print("Calculated the data conversion - will confirm it's 40,894,464 B")
-        assert output == "40,894,464", f"Expected 40,894,464 but got {output}"
-
-def test_perform_mb_to_kb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToKB Conversion1"):
-        print("Will calculate the data in KB")
-        output = unit_converter_page.convert_data("MB","0.06","KB")
-        print("Calculated the data conversion - will confirm it's 61.44 KB")
-        assert output == "61.44", f"Expected 61.44 but got {output}"
-
-def test_perform_mb_to_kb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToKB Conversion2"):
-        print("Will calculate the data in KB")
-        output = unit_converter_page.convert_data("MB","8.77","KB")
-        print("Calculated the data conversion - will confirm it's 8,980.48 KB")
-        assert output == "8,980.48", f"Expected 8,980.48 but got {output}"
-
-def test_perform_mb_to_tb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToTB Conversion1"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("MB","100000","TB")
-        print("Calculated the data conversion - will confirm it's 0.095367 TB")
-        assert output == "0.095367", f"Expected 0.095367 but got {output}"
-
-def test_perform_mb_to_tb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToTB Conversion2"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("MB","2500","TB")
-        print("Calculated the data conversion - will confirm it's 0.0023842 TB")
-        assert output == "0.0023842", f"Expected 0.0023842 but got {output}"
-
-def test_perform_mb_to_bit_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToBit Conversion1"):
-        print("Will calculate the data in bits")
-        output = unit_converter_page.convert_data("MB","6666","b")
-        print("Calculated the data conversion - will confirm it's 55,918,460,928 bits")
-        assert output == "55,918,460,928", f"Expected 55,918,460,928 but got {output}"
-
-def test_perform_mb_to_bit_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MBToBit Conversion2"):
-        print("Will calculate the data in bits")
-        output = unit_converter_page.convert_data("MB","0.0009","b")
-        print("Calculated the data conversion - will confirm it's 7,549.7472 bits")
-        assert output == "7,549.7472", f"Expected 7,549.7472 but got {output}"
-
-############################################################################################
-# B
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_b_to_gb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToGB Conversion1"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("B","963258742","GB")
-        print("Calculated the data conversion - will confirm it's 0.8971 GB")
-        assert output == "0.8971", f"Expected 0.8971 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_b_to_gb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToGB Conversion2"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("B","5555555555","GB")
-        print("Calculated the data conversion - will confirm it's 5.17401 GB")
-        assert output == "5.17401", f"Expected 5.17401 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_b_to_mb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToMB Conversion1"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("B","159357","MB")
-        print("Calculated the data conversion - will confirm it's 0.15197 MB")
-        assert output == "0.15197", f"Expected 0.15197 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_b_to_mb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToMB Conversion2"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("B","8500000","MB")
-        print("Calculated the data conversion - will confirm it's 8.10623 MB")
-        assert output == "8.10623", f"Expected 8.10623 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_b_to_kb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToKB Conversion1"):
-        print("Will calculate the data in KB")
-        output = unit_converter_page.convert_data("B","250","KB")
-        print("Calculated the data conversion - will confirm it's 0.24414 KB")
-        assert output == "0.24414", f"Expected 0.24414 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_b_to_kb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToKB Conversion2"):
-        print("Will calculate the data in KB")
-        output = unit_converter_page.convert_data("B","450000","KB")
-        print("Calculated the data conversion - will confirm it's 439.45313 KB")
-        assert output == "439.45313", f"Expected 439.45313 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_b_to_tb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToTB Conversion1"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("B","125000000000","TB")
-        print("Calculated the data conversion - will confirm it's 0.11369 TB")
-        assert output == "0.11369", f"Expected 0.11369 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_b_to_tb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToTB Conversion2"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("B","85000000","TB")
-        print("Calculated the data conversion - will confirm it's 0.000077307 TB")
-        assert output == "0.000077307", f"Expected 0.000077307 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_b_to_bit_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToBit Conversion1"):
-        print("Will calculate the data in Bit")
-        output = unit_converter_page.convert_data("B","23","b")
-        print("Calculated the data conversion - will confirm it's 184 bits")
-        assert output == "184", f"Expected 184 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_b_to_bit_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BToBit Conversion2"):
-        print("Will calculate the data in Bit")
-        output = unit_converter_page.convert_data("B","250.999","b")
-        print("Calculated the data conversion - will confirm it's 2,007.992 bits")
-        assert output == "2,007.992", f"Expected 2,007.992 but got {output}"
-
-############################################################################################
-# KB
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_kb_to_gb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBToGB Conversion1"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("KB","850000","GB")
-        print("Calculated the data conversion - will confirm it's 0.81062 GB")
-        assert output == "0.81062", f"Expected 0.81062 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_kb_to_gb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBToGB Conversion2"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("KB","33333333","GB")
-        print("Calculated the data conversion - will confirm it's 31.78914 GB")
-        assert output == "31.78914", f"Expected 31.78914 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_kb_to_mb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBToMB Conversion1"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("KB","325000","MB")
-        print("Calculated the data conversion - will confirm it's 317.38281 MB")
-        assert output == "317.38281", f"Expected 317.38281 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_kb_to_mb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBToMB Conversion2"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("KB","0.999","MB")
-        print("Calculated the data conversion - will confirm it's 0.00097559 MB")
-        assert output == "0.00097559", f"Expected 0.00097559 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_kb_to_b_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBToB Conversion1"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("KB","611","B")
-        print("Calculated the data conversion - will confirm it's 625,664 B")
-        assert output == "625,664", f"Expected 625,664 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_kb_to_b_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBToB Conversion2"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("KB","0.71","B")
-        print("Calculated the data conversion - will confirm it's 727.04 B")
-        assert output == "727.04", f"Expected 727.04 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_kb_to_tb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBToTB Conversion1"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("KB","2224843","TB")
-        print("Calculated the data conversion - will confirm it's 0.002072 TB")
-        assert output == "0.002072", f"Expected 0.002072 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_kb_to_tb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBToTB Conversion2"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("KB","5000000000","TB")
-        print("Calculated the data conversion - will confirm it's 4.65661 TB")
-        assert output == "4.65661", f"Expected 4.65661 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_kb_to_bit_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBTob Conversion1"):
-        print("Will calculate the data in bits")
-        output = unit_converter_page.convert_data("KB","842","b")
-        print("Calculated the data conversion - will confirm it's 6,897,664 bits")
-        assert output == "6,897,664", f"Expected 6,897,664 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_kb_to_bit_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KBTob Conversion2"):
-        print("Will calculate the data in bits")
-        output = unit_converter_page.convert_data("KB","0.005","b")
-        print("Calculated the data conversion - will confirm it's 40.96 bits")
-        assert output == "40.96", f"Expected 40.96 but got {output}"
-
-############################################################################################
-# TB
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_tb_to_gb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToGB Conversion1"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("TB","100","GB")
-        print("Calculated the data conversion - will confirm it's 102,400 GB")
-        assert output == "102,400", f"Expected 102,400 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tb_to_gb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToGB Conversion2"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("TB","0.25","GB")
-        print("Calculated the data conversion - will confirm it's 256 GB")
-        assert output == "256", f"Expected 256 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tb_to_mb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToMB Conversion1"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("TB","525","MB")
-        print("Calculated the data conversion - will confirm it's 550,502,400 MB")
-        assert output == "550,502,400", f"Expected 550,502,400 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tb_to_mb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToMB Conversion2"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("TB","0.88","MB")
-        print("Calculated the data conversion - will confirm it's 922,746.88 MB")
-        assert output == "922,746.88", f"Expected 922,746.88 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tb_to_b_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToB Conversion1"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("TB","0.003","B")
-        print("Calculated the data conversion - will confirm it's 3,298,534,883.328 B")
-        assert output == "3,298,534,883.328", f"Expected 3,298,534,883.328 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tb_to_b_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToB Conversion2"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("TB","0.000003","B")
-        print("Calculated the data conversion - will confirm it's 3,298,534.88333 B")
-        assert output == "3,298,534.88333", f"Expected 3,298,534.88333 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tb_to_kb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToKB Conversion1"):
-            print("Will calculate the data in KB")
-            output = unit_converter_page.convert_data("TB","0.000002","KB")
-            print("Calculated the data conversion - will confirm it's 2,147.48365 KB")
-            assert output == "2,147.48365", f"Expected 2,147.48365 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tb_to_kb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToKB Conversion2"):
-        print("Will calculate the data in KB")
-        output = unit_converter_page.convert_data("TB","0.0005","KB")
-        print("Calculated the data conversion - will confirm it's 536,870.912 KB")
-        assert output == "536,870.912", f"Expected 536,870.912 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tb_to_bit_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToBit Conversion1"):
-        print("Will calculate the data in bit")
-        output = unit_converter_page.convert_data("TB","0.000006","b")
-        print("Calculated the data conversion - will confirm it's 52,776,558.13325 bit")
-        assert output == "52,776,558.13325", f"Expected 52,776,558.13325 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tb_to_bit_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform TBToBit Conversion2"):
-        print("Will calculate the data in bit")
-        output = unit_converter_page.convert_data("TB","0.0009","b")
-        print("Calculated the data conversion - will confirm it's 7,916,483,719.9872 bit")
-        assert output == "7,916,483,719.9872", f"Expected 7,916,483,719.9872 but got {output}"
-
-############################################################################################
-# b
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_bit_to_gb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToGB Conversion1"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("b","20000000","GB")
-        print("Calculated the data conversion - will confirm it's 0.0023283 GB")
-        assert output == "0.0023283", f"Expected 0.0023283 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_bit_to_gb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToGB Conversion2"):
-        print("Will calculate the data in GB")
-        output = unit_converter_page.convert_data("b","888888888","GB")
-        print("Calculated the data conversion - will confirm it's 0.10348 GB")
-        assert output == "0.10348", f"Expected 0.10348 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_bit_to_mb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToMB Conversion1"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("b","645321","MB")
-        print("Calculated the data conversion - will confirm it's 0.076928 MB")
-        assert output == "0.076928", f"Expected 0.076928 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_bit_to_mb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToMB Conversion2"):
-        print("Will calculate the data in MB")
-        output = unit_converter_page.convert_data("b","10000000","MB")
-        print("Calculated the data conversion - will confirm it's 1.19209 MB")
-        assert output == "1.19209", f"Expected 1.19209 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_bit_to_b_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToB Conversion1"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("b","1250","B")
-        print("Calculated the data conversion - will confirm it's 156.25 B")
-        assert output == "156.25", f"Expected 156.25 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_bit_to_b_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToB Conversion2"):
-        print("Will calculate the data in B")
-        output = unit_converter_page.convert_data("b","22222","B")
-        print("Calculated the data conversion - will confirm it's 2,777.75 B")
-        assert output == "2,777.75", f"Expected 2,777.75 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_bit_to_kb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToKB Conversion1"):
-        print("Will calculate the data in KB")
-        output = unit_converter_page.convert_data("b","1000055","KB")
-        print("Calculated the data conversion - will confirm it's 122.077026 KB")
-        assert output == "122.077026", f"Expected 122.077026 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_bit_to_kb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToKB Conversion2"):
-        print("Will calculate the data in KB")
-        output = unit_converter_page.convert_data("b","235894","KB")
-        print("Calculated the data conversion - will confirm it's 28.79565 KB")
-        assert output == "28.79565", f"Expected 28.79565 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_bit_to_tb_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToTB Conversion1"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("b","10000000000","TB")
-        print("Calculated the data conversion - will confirm it's 0.0011369 TB")
-        assert output == "0.0011369", f"Expected 0.0011369 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_bit_to_tb_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform BitToTB Conversion2"):
-        print("Will calculate the data in TB")
-        output = unit_converter_page.convert_data("b","525000000","TB")
-        print("Calculated the data conversion - will confirm it's 0.000059686 TB")
-        assert output == "0.000059686", f"Expected 0.000059686 but got {output}"
+    with appium_transaction(f"Perform {test_data_from_unit}_to_{test_data_to_value} Conversion {transaction_suffix}"):
+        print(f"Will calculate the area in {test_data_to_value}")
+
+        output = unit_converter_page.convert_data(
+            test_data_from_unit,
+            test_data_from_value,
+            test_data_to_value
+        )
+        print(f"Calculated the data conversion - will confirm it's "f"{expected_value} {test_data_to_value}")
+
+        assert output == expected_value, f"Expected {expected_value} but got {output}"
