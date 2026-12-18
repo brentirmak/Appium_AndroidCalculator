@@ -4,9 +4,8 @@ import time
 from datetime import datetime
 from utils.StoreToMySQL import store_transaction_result
 
-
 def appium_transaction(name, test_name=None):
-    # Automatically capture the filename of the caller if test_name is not provided
+    """Measure and log an Appium transaction to MySQL."""
     if test_name is None:
         caller_frame = inspect.stack()[1]
         test_name = os.path.basename(caller_frame.filename)
@@ -23,29 +22,22 @@ def appium_transaction(name, test_name=None):
             status = "PASS" if exc_type is None else "FAIL"
 
             print(
-                f"Ending transaction: {name} | Status: {status} | Duration: {duration}s"
+                f"Ending transaction: {name} | "
+                f"Status: {status} | Duration: {duration}s"
             )
 
-            # Log to MySQL with test_name included
-            store_transaction_result(
-                test_name=test_name,
-                transaction=name,
-                status=status,
-                duration=duration,
-                timestamp=datetime.now(),
-            )
+            try:
+                store_transaction_result(
+                    test_name=test_name,
+                    transaction=name,
+                    status=status,
+                    duration=duration,
+                    timestamp=datetime.now(),
+                )
+            except Exception as e:
+                print(f"Could not store transaction result: {e}")
 
-            return False  # rethrow exceptions if any
+            return False
 
+    # IMPORTANT: This must be inside appium_transaction()
     return TransactionContext()
-
-
-def capture_error_snapshot(driver, name):
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    filename = f"error_{name}_{timestamp}.png"
-    path = os.path.join("snapshots", filename)
-
-    os.makedirs("snapshots", exist_ok=True)
-    driver.save_screenshot(path)
-
-    print(f"Saved error snapshot: {path}")
