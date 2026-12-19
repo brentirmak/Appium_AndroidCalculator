@@ -34,7 +34,7 @@ def test_access_unit_converter(driver):
         assert conversion_type == "Data", f"Expected 'Data' but got '{conversion_type}'"
 
 @pytest.mark.parametrize(
-    "test_data_from_unit, test_data_from_value, test_data_to_value, expected_value, transaction_suffix",
+    "test_data_from_unit, test_data_from_value, test_data_to_unit, expected_value, transaction_suffix",
     [
         ("GB", "325", "MB", "332,800","(1)"),("GB", "9.5", "MB", "9,728","(2)"),
         ("GB", "0.005", "B", "5,368,709.12","(1)"),("GB", "0.00037", "B", "397,284.47488","(2)"),
@@ -101,17 +101,17 @@ def test_access_unit_converter(driver):
     ]
 )
 
-def test_convert_data(driver,test_data_from_unit,test_data_from_value,test_data_to_value,expected_value, transaction_suffix):
+def test_convert_data(driver,test_data_from_unit,test_data_from_value,test_data_to_unit,expected_value, transaction_suffix):
     unit_converter_page = UnitConverterPage(driver)
 
-    with appium_transaction(f"Perform {test_data_from_unit}_to_{test_data_to_value} Conversion {transaction_suffix}"):
-        print(f"Will calculate the area in {test_data_to_value}")
+    with appium_transaction(f"Perform {test_data_from_unit}_to_{test_data_to_unit} Conversion {transaction_suffix}"):
+        print(f"Will calculate the area in {test_data_to_unit}")
 
         output = unit_converter_page.convert_data(
             test_data_from_unit,
             test_data_from_value,
-            test_data_to_value
+            test_data_to_unit
         )
-        print(f"Calculated the data conversion - will confirm it's "f"{expected_value} {test_data_to_value}")
+        print(f"Calculated the data conversion - will confirm it's "f"{expected_value} {test_data_to_unit}")
 
         assert output == expected_value, f"Expected {expected_value} but got {output}"
