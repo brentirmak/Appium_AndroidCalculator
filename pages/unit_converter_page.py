@@ -173,19 +173,19 @@ class UnitConverterPage(BasePage):
                 print("Will click on the cm option")
                 self.click(self.CM_UNIT)
                 print("Clicked on the cm option")
-            if unit == "inches":
+            if unit == "in":
                 print("Will click on the inches option")
                 self.click(self.IN_UNIT)
                 print("Clicked on the inches option")
-            if unit == "meter":
+            if unit == "m":
                 print("Will click on the meter option")
                 self.click(self.M_UNIT)
                 print("Clicked on the meter option")
-            if unit == "kilometer":
+            if unit == "km":
                 print("Will click on the kilometer option")
                 self.click(self.KM_UNIT)
                 print("Clicked on the kilometer option")
-            if unit == "mile":
+            if unit == "mi":
                 print("Will click on the mile option")
                 self.click(self.MI_UNIT)
                 print("Clicked on the mile option")
@@ -219,19 +219,19 @@ class UnitConverterPage(BasePage):
                 print("Will click on the cm option")
                 self.click(self.CM_UNIT)
                 print("Clicked on the cm option")
-            if unit == "inches":
+            if unit == "in":
                 print("Will click on the inches option")
                 self.click(self.IN_UNIT)
                 print("Clicked on the inches option")
-            if unit == "meter":
+            if unit == "m":
                 print("Will click on the meter option")
                 self.click(self.M_UNIT)
                 print("Clicked on the meter option")
-            if unit == "kilometer":
+            if unit == "km":
                 print("Will click on the kilometer option")
                 self.click(self.KM_UNIT)
                 print("Clicked on the kilometer option")
-            if unit == "mile":
+            if unit == "mi":
                 print("Will click on the mile option")
                 self.click(self.MI_UNIT)
                 print("Clicked on the mile option")
