@@ -33,493 +33,71 @@ def test_access_unit_converter(driver):
         conversion_type = unit_converter_page.get_conversion_type()
         assert conversion_type == "Length", f"Expected 'Length' but got '{conversion_type}'"
 
-############################################################################################
-# KILOMETERS
-############################################################################################
+@pytest.mark.parametrize(
+    "test_length_from_unit, test_length_from_value, test_length_to_unit, expected_value, transaction_suffix",
+    [
+        ("km", "1.5", "cm", "150,000","(1)"),("km", "0.05", "cm", "5,000","(2)"),
+        ("km", "2.9", "in", "114,173","(1)"),("km", "31", "in", "1,220,470","(2)"),
+        ("km", "17.4", "m", "17,400","(1)"),("km", "0.65", "m", "650","(2)"),
+        ("km", "69", "mi", "42.8746","(1)"),("km", "300", "mi", "186.4113","(2)"),
+        ("km", "35", "yd", "38,276.46544","(1)"),("km", "0.25", "yd", "273.40332","(2)"),
+        ("km", "0.001", "ft", "3.28084","(1)"),("km", "777", "ft", "2,549,212.59843","(2)"),
+        ("km", "35", "mm", "35,000,000","(1)"),("km", "6974", "mm", "6,974,000,000","(2)"),
+        ("km", "105", "dm", "1,050,000","(1)"),("km", "0.00018", "dm", "1.8","(2)"),
+        ("mi", "0.65", "cm", "104,607.39236","(1)"),("mi", "1.2", "cm", "193,121.33975","(2)"),
+        ("mi", "0.03", "in", "1,900.79679","(1)"),("mi", "0.0095", "in", "601.91898","(2)"),
+        ("mi", "3.55", "m", "5,713.17297","(1)"),("mi", "25", "m", "40,233.61245","(2)"),
+        ("mi", "1", "km", "1.60934","(1)"),("mi", "55", "km", "88.51395","(2)"),
+        ("mi", "60", "yd", "105,600.03267","(1)"),("mi", "0.020", "yd", "35.20001","(2)"),
+        ("mi", "0.4", "ft", "2,112.0006534","(1)"),("mi", "0.00006", "ft", "0.3168","(2)"),
+        ("mi", "0.00000007", "mm", "0.11265","(1)"),("mi", "0.008", "mm", "12,874.75598","(2)"),
+        ("mi", "0.02", "dm", "321.8689","(1)"),("mi", "5", "dm", "80,467.22489","(2)"),
+        ("yd", "10", "cm", "914.4","(1)"),("yd", "88.3", "cm", "8,074.152","(2)"),
+        ("yd", "15.6", "in", "561.59888","(1)"),("yd", "5", "in", "179.99964","(2)"),
+        ("yd", "346.2", "m", "316.56528","(1)"),("yd", "40", "m", "36.576","(2)"),
+        ("yd", "835", "km", "0.76352","(1)"),("yd", "395", "km", "0.36119","(2)"),
+        ("yd", "967", "mi", "0.54943","(1)"),("yd", "25000", "mi", "14.20454","(2)"),
+        ("yd", "2380", "ft", "7,140","(1)"),("yd", "897.543", "ft", "2,692.629","(2)"),
+        ("yd", "585", "mm", "534,924","(1)"),("yd", "999.05", "mm", "913,531.32","(2)"),
+    ],
+    ids=[
+        "km_to_cm(1)","km_to_cm(2)",
+        "km_to_in(1)","km_to_in(2)",
+        "km_to_m(1)","km_to_m(2)",
+        "km_to_mi(1)","km_to_mi(2)",
+        "km_to_yd(1)","km_to_yd(2)",
+        "km_to_ft(1)","km_to_ft(2)",
+        "km_to_mm(1)","km_to_mm(2)",
+        "km_to_dm(1)","km_to_dm(2)",
+        "mi_to_cm(1)","mi_to_cm(2)",
+        "mi_to_in(1)","mi_to_in(2)",
+        "mi_to_m(1)","mi_to_m(2)",
+        "mi_to_km(1)","mi_to_km(2)",
+        "mi_to_yd(1)","mi_to_yd(2)",
+        "mi_to_ft(1)","mi_to_ft(2)",
+        "mi_to_mm(1)","mi_to_mm(2)",
+        "mi_to_dm(1)","mi_to_dm(2)",
+        "yd_to_cm(1)","yd_to_cm(2)",
+        "yd_to_in(1)","yd_to_in(2)",
+        "yd_to_m(1)","yd_to_m(2)",
+        "yd_to_km(1)","yd_to_km(2)",
+        "yd_to_mi(1)","yd_to_mi(2)",
+        "yd_to_ft(1)","yd_to_ft(2)",
+        "yd_to_mm(1)","yd_to_mm(2)",
+    ]
+)
 
-@pytest.mark.timeout(175)
-def test_perform_km_to_cm_conversion1(driver):
+def test_convert_length(driver,test_length_from_unit,test_length_from_value,test_length_to_unit,expected_value, transaction_suffix):
     unit_converter_page = UnitConverterPage(driver)
 
-    with appium_transaction("Perform KmToCm Conversion1"):
-        print("Will calculate the length in cm")
-        output = unit_converter_page.convert_length("kilometer", "1.5", "cm")
-        print("Calculated the length - will confirm it's 150,000 cm(s)")
-        assert output == "150,000", f"Expected 150,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_cm_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToCm Conversion2"):
-        print("Will calculate the length in cm")
-        output = unit_converter_page.convert_length("kilometer", "0.05", "cm")
-        print("Calculated the length - will confirm it's 5,000 cm(s)")
-        assert output == "5,000", f"Expected 5,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_inches_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToInches Conversion1"):
-        print("Will calculate the length in cm")
-        output = unit_converter_page.convert_length("kilometer", "2.9", "inches")
-        print("Calculated the length - will confirm it's 114,173 inch(es)")
-        assert output == "114,173", f"Expected 114,173 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_inches_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToInches Conversion2"):
-        print("Will calculate the length in cm")
-        output = unit_converter_page.convert_length("kilometer", "31", "inches")
-        print("Calculated the length - will confirm it's 1,220,470 inch(es)")
-        assert output == "1,220,470", f"Expected 1,220,470 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_meters_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToMeters Conversion1"):
-        print("Will calculate the length in meter(s)")
-        output = unit_converter_page.convert_length("kilometer", "17.4", "meter")
-        print("Calculated the length - will confirm it's 17,400 meter(s)")
-        assert output == "17,400", f"Expected 17,400 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_meters_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToMeters Conversion2"):
-        print("Will calculate the length in meter(s)")
-        output = unit_converter_page.convert_length("kilometer", "0.65", "meter")
-        print("Calculated the length - will confirm it's 650 meter(s)")
-        assert output == "650", f"Expected 650 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_miles_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToMiles Conversion1"):
-        print("Will calculate the length in mile(s)")
-        output = unit_converter_page.convert_length("kilometer", "69", "mile")
-        print("Calculated the length - will confirm it's 42.8746 mile(s)")
-        assert output == "42.8746", f"Expected 42.8746 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_miles_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToMiles Conversion2"):
-        print("Will calculate the length in mile(s)")
-        output = unit_converter_page.convert_length("kilometer", "300", "mile")
-        print("Calculated the length - will confirm it's 186.4113 mile(s)")
-        assert output == "186.4113", f"Expected 186.4113 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_yd_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToYd Conversion1"):
-        print("Will calculate the length in mile(s)")
-        output = unit_converter_page.convert_length("kilometer", "35", "yd")
-        print("Calculated the length - will confirm it's 38,276.46544 yard(s)")
-        assert output == "38,276.46544", f"Expected 38,276.46544 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_yd_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToYd Conversion2"):
-        print("Will calculate the length in mile(s)")
-        output = unit_converter_page.convert_length("kilometer", "0.25", "yd")
-        print("Calculated the length - will confirm it's 273.40332 yard(s)")
-        assert output == "273.40332", f"Expected 273.40332 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_ft_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToFt Conversion1"):
-        print("Will calculate the length in ft")
-        output = unit_converter_page.convert_length("kilometer", "0.001", "ft")
-        print("Calculated the length - will confirm it's 3.28084 ft")
-        assert output == "3.28084", f"Expected 3.28084 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_ft_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToFt Conversion2"):
-        print("Will calculate the length in ft")
-        output = unit_converter_page.convert_length("kilometer", "777", "ft")
-        print("Calculated the length - will confirm it's 2,549,212.59843 ft")
-        assert output == "2,549,212.59843", f"Expected 2,549,212.59843 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_mm_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToMm Conversion1"):
-        print("Will calculate the length in mm")
-        output = unit_converter_page.convert_length("kilometer", "35", "mm")
-        print("Calculated the length - will confirm it's 35,000,000 mm")
-        assert output == "35,000,000", f"Expected 35,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_mm_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToMm Conversion2"):
-        print("Will calculate the length in mm")
-        output = unit_converter_page.convert_length("kilometer", "6974", "mm")
-        print("Calculated the length - will confirm it's 6,974,000,000 mm")
-        assert output == "6,974,000,000", f"Expected 6,974,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_dm_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToDm Conversion1"):
-        print("Will calculate the length in dm")
-        output = unit_converter_page.convert_length("kilometer", "105", "dm")
-        print("Calculated the length - will confirm it's 1,050,000 dm")
-        assert output == "1,050,000", f"Expected 1,050,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_km_to_dm_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform KmToDm Conversion2"):
-        print("Will calculate the length in dm")
-        output = unit_converter_page.convert_length("kilometer", "0.00018", "dm")
-        print("Calculated the length - will confirm it's 1.8 dm")
-        assert output == "1.8", f"Expected 1.8 but got {output}"
-
-############################################################################################
-# MILES
-############################################################################################
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_cm_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToCm Conversion1"):
-        print("Will calculate the length in cm")
-        output = unit_converter_page.convert_length("mile", "0.65", "cm")
-        print("Calculated the length - will confirm it's 104,607.39236 cm(s)")
-        assert output == "104,607.39236", f"Expected 104,607.39236 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_cm_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToCm Conversion2"):
-        print("Will calculate the length in cm")
-        output = unit_converter_page.convert_length("mile", "1.2", "cm")
-        print("Calculated the length - will confirm it's 193,121.33975 cm(s)")
-        assert output == "193,121.33975", f"Expected 193,121.33975 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_inches_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToInches Conversion1"):
-        print("Will calculate the length in inches")
-        output = unit_converter_page.convert_length("mile", "0.03", "inches")
-        print("Calculated the length - will confirm it's 1,900.79679 inch(es)")
-        assert output == "1,900.79679", f"Expected 1,900.79679 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_inches_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToInches Conversion2"):
-        print("Will calculate the length in inches")
-        output = unit_converter_page.convert_length("mile", "0.0095", "inches")
-        print("Calculated the length - will confirm it's 601.91898 inch(es)")
-        assert output == "601.91898", f"Expected 601.91898 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_meters_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToMeters Conversion1"):
-        print("Will calculate the length in meters")
-        output = unit_converter_page.convert_length("mile", "3.55", "meter")
-        print("Calculated the length - will confirm it's 5,713.17297 meter(s)")
-        assert output == "5,713.17297", f"Expected 5,713.17297 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_meters_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToMeters Conversion2"):
-        print("Will calculate the length in meters")
-        output = unit_converter_page.convert_length("mile", "25", "meter")
-        print("Calculated the length - will confirm it's 40,233.61245 meter(s)")
-        assert output == "40,233.61245", f"Expected 40,233.61245 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_km_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToKm Conversion1"):
-        print("Will calculate the length in kilometers")
-        output = unit_converter_page.convert_length("mile", "1", "kilometer")
-        print("Calculated the length - will confirm it's 1.60934 meter(s)")
-        assert output == "1.60934", f"Expected 1.60934 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_km_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToKm Conversion2"):
-        print("Will calculate the length in kilometers")
-        output = unit_converter_page.convert_length("mile", "55", "kilometer")
-        print("Calculated the length - will confirm it's 88.51395 meter(s)")
-        assert output == "88.51395", f"Expected 88.51395 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_yd_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToYd Conversion1"):
-        print("Will calculate the length in yard(s)")
-        output = unit_converter_page.convert_length("mile", "60", "yd")
-        print("Calculated the length - will confirm it's 105,600.03267 yard(s)")
-        assert output == "105,600.03267", f"Expected 105,600.03267 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_yd_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToYd Conversion2"):
-        print("Will calculate the length in yard(s)")
-        output = unit_converter_page.convert_length("mile", "0.020", "yd")
-        print("Calculated the length - will confirm it's 35.20001 yard(s)")
-        assert output == "35.20001", f"Expected 35.20001 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_ft_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToFt Conversion1"):
-        print("Will calculate the length in ft")
-        output = unit_converter_page.convert_length("mile", "0.4", "ft")
-        print("Calculated the length - will confirm it's 2,112.0006534 ft")
-        assert output == "2,112.0006534", f"Expected 2,112.0006534 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_ft_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToFt Conversion2"):
-        print("Will calculate the length in ft")
-        output = unit_converter_page.convert_length("mile", "0.00006", "ft")
-        print("Calculated the length - will confirm it's 0.3168 ft")
-        assert output == "0.3168", f"Expected 0.3168 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_mm_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToMm Conversion1"):
-        print("Will calculate the length in mm")
-        output = unit_converter_page.convert_length("mile", "0.00000007", "mm")
-        print("Calculated the length - will confirm it's 0.11265 mm")
-        assert output == "0.11265", f"Expected 0.11265 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_mm_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToMm Conversion2"):
-        print("Will calculate the length in mm")
-        output = unit_converter_page.convert_length("mile", "0.008", "mm")
-        print("Calculated the length - will confirm it's 12,874.75598 mm")
-        assert output == "12,874.75598", f"Expected 12,874.75598 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_dm_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToDm Conversion1"):
-        print("Will calculate the length in dm")
-        output = unit_converter_page.convert_length("mile", "0.02", "dm")
-        print("Calculated the length - will confirm it's 321.8689 dm")
-        assert output == "321.8689", f"Expected 321.8689 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_miles_to_dm_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MilesToDm Conversion2"):
-        print("Will calculate the length in dm")
-        output = unit_converter_page.convert_length("mile", "5", "dm")
-        print("Calculated the length - will confirm it's 80,467.22489 dm")
-        assert output == "80,467.22489", f"Expected 80,467.22489 but got {output}"
-
-############################################################################################
-# YARDS
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_yards_to_cm_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToCm Conversion1"):
-        print("Will calculate the length in cm")
-        output = unit_converter_page.convert_length("yd", "10", "cm")
-        print("Calculated the length - will confirm it's 914.4 cm(s)")
-        assert output == "914.4", f"Expected 914.4 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_cm_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToCm Conversion2"):
-        print("Will calculate the length in cm")
-        output = unit_converter_page.convert_length("yd", "88.3", "cm")
-        print("Calculated the length - will confirm it's 8,074.152 cm(s)")
-        assert output == "8,074.152", f"Expected 8,074.152 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_inches_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToInches Conversion1"):
-        print("Will calculate the length in inches")
-        output = unit_converter_page.convert_length("yd", "15.6", "inches")
-        print("Calculated the length - will confirm it's 561.59888 inch(es)")
-        assert output == "561.59888", f"Expected 561.59888 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_inches_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToInches Conversion2"):
-        print("Will calculate the length in inches")
-        output = unit_converter_page.convert_length("yd", "5", "inches")
-        print("Calculated the length - will confirm it's 179.99964 inch(es)")
-        assert output == "179.99964", f"Expected 179.99964 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_meters_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToMeters Conversion1"):
-        print("Will calculate the length in meters")
-        output = unit_converter_page.convert_length("yd", "346.2", "meter")
-        print("Calculated the length - will confirm it's 316.56528 m(s)")
-        assert output == "316.56528", f"Expected 316.56528 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_meters_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToMeters Conversion2"):
-        print("Will calculate the length in meters")
-        output = unit_converter_page.convert_length("yd", "40", "meter")
-        print("Calculated the length - will confirm it's 36.576 m(s)")
-        assert output == "36.576", f"Expected 36.576 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_kilometers_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToKm Conversion1"):
-        print("Will calculate the length in meters")
-        output = unit_converter_page.convert_length("yd", "835", "kilometer")
-        print("Calculated the length - will confirm it's 0.76352 km(s)")
-        assert output == "0.76352", f"Expected 0.76352 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_kilometers_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToKm Conversion2"):
-        print("Will calculate the length in meters")
-        output = unit_converter_page.convert_length("yd", "395", "kilometer")
-        print("Calculated the length - will confirm it's 0.36119 km(s)")
-        assert output == "0.36119", f"Expected 0.36119 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_miles_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToMiles Conversion1"):
-        print("Will calculate the length in miles")
-        output = unit_converter_page.convert_length("yd", "967", "mile")
-        print("Calculated the length - will confirm it's 0.54943 mile(s)")
-        assert output == "0.54943", f"Expected 0.54943 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_miles_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToMiles Conversion2"):
-        print("Will calculate the length in miles")
-        output = unit_converter_page.convert_length("yd", "25000", "mile")
-        print("Calculated the length - will confirm it's 14.20454 mile(s)")
-        assert output == "14.20454", f"Expected 14.20454 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_ft_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToFt Conversion1"):
-        print("Will calculate the length in ft")
-        output = unit_converter_page.convert_length("yd", "2380", "ft")
-        print("Calculated the length - will confirm it's 7,140 ft")
-        assert output == "7,140", f"Expected 7,140 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_ft_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToFt Conversion2"):
-        print("Will calculate the length in ft")
-        output = unit_converter_page.convert_length("yd", "897.543", "ft")
-        print("Calculated the length - will confirm it's 2,692.629 ft")
-        assert output == "2,692.629", f"Expected 2,692.629 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_mm_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToMm Conversion1"):
-        print("Will calculate the length in mm")
-        output = unit_converter_page.convert_length("yd", "5", "mm")
-        print("Calculated the length - will confirm it's 4,572 mm")
-        assert output == "4,572", f"Expected 4,572 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_mm_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToMm Conversion2"):
-        print("Will calculate the length in mm")
-        output = unit_converter_page.convert_length("yd", "38", "mm")
-        print("Calculated the length - will confirm it's 34,747.2 mm")
-        assert output == "34,747.2", f"Expected 34,747.2 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_dm_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToDm Conversion1"):
-        print("Will calculate the length in dm")
-        output = unit_converter_page.convert_length("yd", "585", "dm")
-        print("Calculated the length - will confirm it's 5,349.24 dm")
-        assert output == "5,349.24", f"Expected 5,349.24 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_yards_to_dm_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform YardsToDm Conversion2"):
-        print("Will calculate the length in dm")
-        output = unit_converter_page.convert_length("yd", "999.05", "dm")
-        print("Calculated the length - will confirm it's 9,135.3132 dm")
-        assert output == "9,135.3132", f"Expected 9,135.3132 but got {output}"
+    with appium_transaction(f"Perform {test_length_from_unit}_to_{test_length_to_unit} Conversion {transaction_suffix}"):
+        print(f"Will calculate the area in {test_length_to_unit}")
+
+        output = unit_converter_page.convert_length(
+            test_length_from_unit,
+            test_length_from_value,
+            test_length_to_unit
+        )
+        print(f"Calculated the data conversion - will confirm it's "f"{expected_value} {test_length_to_unit}")
+
+        assert output == expected_value, f"Expected {expected_value} but got {output}"
