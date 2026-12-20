@@ -22,42 +22,20 @@ def test_access_tip_calculator(driver):
         assert is_displayed, "Tip on header is not displayed"
         assert page_title == "Tip on", f"Expected page title 'Tip on' but found '{page_title}'"
 
-@pytest.mark.timeout(175)
-def test_perform_tip_calculation1(driver):
+
+@pytest.mark.parametrize(
+    "test_data_bill, test_data_tip, expected_value, transaction_suffix",
+    [
+        ("100", "20", 120.0, "1"),
+        ("375", "12", 420.0, "2"),
+    ],
+)
+
+def test_perform_tip_calculation(driver, test_data_bill, test_data_tip, expected_value, transaction_suffix):
     tip_page = TipCalculatorPage(driver)
 
-    test_data_bill = "100"
-    test_data_tip = "20"
-    expected_amount = 120.0
-
-    with appium_transaction("Perform Tip Calculation1"):
-        print("Clearing previous input on the Tip Page")
-        tip_page.clear_previous_entries()
-        print("Cleared previous input on the Tip Page")
-        assert tip_page.verify_loaded(), "Tip header not found"
-        print("Verify tip page loaded properly")
-
-        print("Will calculate the tip and total values using the calculator")
+    with appium_transaction(f"Perform Tip Calculation {transaction_suffix}"):
+        print(f"Will calculate the total bill amount for a {test_data_bill} bill with a {test_data_tip} % tip")
         output = tip_page.calculate_tip(test_data_bill, test_data_tip)
-        print(f"Calculated the tip and total values using the calculator - will confirm it's {expected_amount}")
-        assert output == expected_amount, f"Expected {expected_amount} but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_tip_calculation2(driver):
-    tip_page = TipCalculatorPage(driver)
-
-    test_data_bill = "375"
-    test_data_tip = "12"
-    expected_amount = 420.0
-
-    with appium_transaction("Perform Tip Calculation2"):
-        print("Clearing previous input on the Tip Page")
-        tip_page.clear_previous_entries()
-        print("Cleared previous input on the Tip Page")
-        assert tip_page.verify_loaded(), "Tip header not found"
-        print("Verify tip page loaded properly")
-
-        print("Will calculate the tip and total values using the calculator")
-        output = tip_page.calculate_tip(test_data_bill, test_data_tip)
-        print(f"Calculated the tip and total values using the calculator - will confirm it's {expected_amount}")
-        assert output == expected_amount, f"Expected {expected_amount} but got {output}"
+        print(f"Calculated the total bill amount - will confirm it's "f"{expected_value}")
+        assert output == expected_value, f"Expected {expected_value} but got {output}"
