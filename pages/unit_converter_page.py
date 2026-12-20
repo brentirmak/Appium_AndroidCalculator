@@ -485,7 +485,7 @@ class UnitConverterPage(BasePage):
                 print("Will click on the ns option")
                 self.click(self.NS_UNIT)
                 print("Clicked on the ns option")
-            if unit == "min":
+            if unit == "m":
                 print("Will click on the min option")
                 self.click(self.MIN_UNIT)
                 print("Clicked on the min option")
@@ -519,7 +519,7 @@ class UnitConverterPage(BasePage):
                 print("Will click on the ns option")
                 self.click(self.NS_UNIT)
                 print("Clicked on the ns option")
-            if unit == "min":
+            if unit == "m":
                 print("Will click on the min option")
                 self.click(self.MIN_UNIT)
                 print("Clicked on the min option")
