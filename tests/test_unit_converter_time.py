@@ -32,623 +32,85 @@ def test_access_unit_converter(driver):
         conversion_type = unit_converter_page.get_conversion_type()
         assert conversion_type == "Time", f"Expected 'Time' but got '{conversion_type}'"
 
-############################################################################################
-# H
-############################################################################################
+@pytest.mark.parametrize(
+    "test_time_from_unit, test_time_from_value, test_time_to_unit, expected_value, transaction_suffix",
+    [
+        ("h", "2", "s", "7,200","(1)"),("h", "0.5", "s", "1,800","(2)"),
+        ("h", "0.003", "ms", "10,800","(1)"),("h", "34920", "ms", "125,712,000,000","(2)"),
+        ("h", "0.08", "µs", "288,000,000","(1)"),("h", "0.000525", "µs", "1,890,000","(2)"),
+        ("h", "0.00000369", "ns", "13,284,000","(1)"),("h", "0.1", "ns", "360,000,000,000","(2)"),
+        ("h", "0.1", "m", "6","(1)"),("h", "3.78", "m", "226.8","(2)"),
+        ("s", "35000", "h", "9.72222","(1)"),("s", "1000000", "h", "277.77778","(2)"),
+        ("s", "3.85", "ms", "3,850","(1)"),("s", "502.97", "ms", "502,970","(2)"),
+        ("s", "9625", "µs", "9,625,000,000","(1)"),("s", "0.0005", "µs", "500","(2)"),
+        ("s", "0.080", "ns", "80,000,000","(1)"),("s", "0.00000125", "ns", "1,250","(2)"),
+        ("s", "3600", "m", "60","(1)"),("s", "250000", "m", "4,166.66667","(2)"),
+        ("ms", "250000", "h", "0.069444","(1)"),("ms", "100000000", "h", "27.77778","(2)"),
+        ("ms", "450", "s", "0.45","(1)"),("ms", "35298", "s", "35.298","(2)"),
+        ("ms", "20", "µs", "20,000","(1)"),("ms", "0.323", "µs", "323","(2)"),
+        ("ms", "637", "ns", "637,000,000","(1)"),("ms", "2585", "ns", "2,585,000,000","(2)"),
+        ("ms", "825", "m", "0.01375","(1)"),("ms", "92226", "m", "1.5371","(2)"),
+        ("µs", "55000000", "h", "0.015278","(1)"),("µs", "888777666", "h", "0.24688","(2)"),
+        ("µs", "200000", "s", "0.2","(1)"),("µs", "745", "s", "0.000745","(2)"),
+        ("µs", "623", "ms", "0.623","(1)"),("µs", "250000", "ms", "250","(2)"),
+        ("µs", "1250", "ns", "1,250,000","(1)"),("µs", "999", "ns", "999,000","(2)"),
+        ("µs", "1000000", "m", "0.016667","(1)"),("µs", "250000000", "m", "4.16667","(2)"),
+        ("ns", "252525252", "h", "0.000070146","(1)"),("ns", "9999999999", "h", "0.0027778","(2)"),
+        ("ns", "209347", "s", "0.00020935","(1)"),("ns", "7525950", "s", "0.007526","(2)"),
+        ("ns", "666666", "ms", "0.66667","(1)"),("ns", "8500000", "ms", "8.5","(2)"),
+        ("ns", "12", "µs", "0.012","(1)"),("ns", "555890", "µs", "555.89","(2)"),
+        ("ns", "6334100", "m", "0.00010557","(1)"),("ns", "12000000", "m", "0.0002","(2)"),
+        ("m", "100", "h", "1.66667","(1)"),("m", "500.99", "h", "8.34983","(2)"),
+        ("m", "321", "s", "19,260","(1)"),("m", "0.005", "s", "0.3","(2)"),
+        ("m", "500", "ms", "30,000,000","(1)"),("m", "0.48", "ms", "28,800","(2)"),
+        ("m", "630", "µs", "37,800,000,000","(1)"),("m", "0.008", "µs", "480,000","(2)"),
+        ("m", "0.0044", "ns", "264,000,000","(1)"),("m", "0.0001", "ns", "6,000,000","(2)"),
+    ],
+    ids=[
+        "h_to_s(1)","h_to_s(2)",
+        "h_to_ms(1)","h_to_ms(2)",
+        "h_to_µs(1)","h_to_µs(2)",
+        "h_to_ns(1)","h_to_ns(2)",
+        "h_to_m(1)","h_to_m(2)",
+        "s_to_h(1)","s_to_h(2)",
+        "s_to_ms(1)","s_to_ms(2)",
+        "s_to_µs(1)","s_to_µs(2)",
+        "s_to_ns(1)","s_to_ns(2)",
+        "s_to_m(1)","s_to_m(2)",
+        "ms_to_h(1)","ms_to_h(2)",
+        "ms_to_s(1)","ms_to_s(2)",
+        "ms_to_µs(1)","ms_to_µs(2)",
+        "ms_to_ns(1)","ms_to_ns(2)",
+        "ms_to_m(1)","ms_to_m(2)",
+        "µs_to_h(1)","µs_to_h(2)",
+        "µs_to_s(1)","µs_to_s(2)",
+        "µs_to_ms(1)","µs_to_ms(2)",
+        "µs_to_ns(1)","µs_to_ns(2)",
+        "µs_to_m(1)","µs_to_m(2)",
+        "ns_to_h(1)","ns_to_h(2)",
+        "ns_to_s(1)","ns_to_s(2)",
+        "ns_to_ms(1)","ns_to_ms(2)",
+        "ns_to_µs(1)","ns_to_µs(2)",
+        "ns_to_m(1)","ns_to_m(2)",
+        "m_to_h(1)","m_to_h(2)",
+        "m_to_s(1)","m_to_s(2)",
+        "m_to_ms(1)","m_to_ms(2)",
+        "m_to_µs(1)","m_to_µs(2)",
+        "m_to_ns(1)","m_to_ns(2)",
+    ]
+)
 
-@pytest.mark.timeout(175)
-def test_perform_hr_to_sec_conversion1(driver):
+def test_convert_time(driver,test_time_from_unit,test_time_from_value,test_time_to_unit,expected_value, transaction_suffix):
     unit_converter_page = UnitConverterPage(driver)
 
-    with appium_transaction("Perform HrToSec Conversion1"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("h","2","s")
-        print("Calculated the time - will confirm it's 7,200 s")
-        assert output == "7,200", f"Expected 7,200 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_hr_to_sec_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform HrToSec Conversion2"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("h","0.5","s")
-        print("Calculated the time - will confirm it's 1,800 s")
-        assert output == "1,800", f"Expected 1,800 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_hr_to_ms_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform HrToMs Conversion1"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("h","0.003","ms")
-        print("Calculated the time - will confirm it's 10,800 ms")
-        assert output == "10,800", f"Expected 10,800 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_hr_to_ms_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform HrToMs Conversion2"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("h","0.0097","ms")
-        print("Calculated the time - will confirm it's 34,920 ms")
-        assert output == "34,920", f"Expected 34,920 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_hr_to_micros_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform HrToµs Conversion1"):
-        print("Will calculate the time in µs")
-        output = unit_converter_page.convert_time("h","0.08","µs")
-        print("Calculated the time - will confirm it's 288,000,000 ms")
-        assert output == "288,000,000", f"Expected 288,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_hr_to_micros_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform HrToµs Conversion2"):
-        print("Will calculate the time in µs")
-        output = unit_converter_page.convert_time("h","0.000525","µs")
-        print("Calculated the time - will confirm it's 1,890,000 ms")
-        assert output == "1,890,000", f"Expected 1,890,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_hr_to_ns_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform HrToNs Conversion1"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("h","0.00000369","ns")
-        print("Calculated the time - will confirm it's 13,284,000 ms")
-        assert output == "13,284,000", f"Expected 13,284,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_hr_to_ns_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform HrToNs Conversion2"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("h","0.1","ns")
-        print("Calculated the time - will confirm it's 360,000,000,000 ms")
-        assert output == "360,000,000,000", f"Expected 360,000,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_hr_to_min_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform HrToMin Conversion1"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("h","0.1","min")
-        print("Calculated the time - will confirm it's 6 min")
-        assert output == "6", f"Expected 6 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_hr_to_min_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform HrToMin Conversion2"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("h","3.78","min")
-        print("Calculated the time - will confirm it's 226.8 min")
-        assert output == "226.8", f"Expected 226.8 but got {output}"
-
-############################################################################################
-# SEC
-############################################################################################
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_hr_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecToHr Conversion1"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("s","35000","h")
-        print("Calculated the time - will confirm it's 9.72222 hr")
-        assert output == "9.72222", f"Expected 9.72222 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_hr_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecToHr Conversion2"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("s","1000000","h")
-        print("Calculated the time - will confirm it's 277.77778 hr")
-        assert output == "277.77778", f"Expected 277.77778 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_ms_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecToMs Conversion1"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("s","3.85","ms")
-        print("Calculated the time - will confirm it's 3,850 ms")
-        assert output == "3,850", f"Expected 3,850 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_ms_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecToMs Conversion2"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("s","502.97","ms")
-        print("Calculated the time - will confirm it's 502,970 ms")
-        assert output == "502,970", f"Expected 502,970 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_micros_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecToµs Conversion1"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("s","9625","µs")
-        print("Calculated the time - will confirm it's 9,625,000,000 µs")
-        assert output == "9,625,000,000", f"Expected 9,625,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_micros_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecToµs Conversion2"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("s","0.0005","µs")
-        print("Calculated the time - will confirm it's 500 µs")
-        assert output == "500", f"Expected 500 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_ns_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecTons Conversion1"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("s","0.080","ns")
-        print("Calculated the time - will confirm it's 80,000,000 ns")
-        assert output == "80,000,000", f"Expected 80,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_ns_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecTons Conversion2"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("s","0.00000125","ns")
-        print("Calculated the time - will confirm it's 1,250 ns")
-        assert output == "1,250", f"Expected 1,250 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_min_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecToMin Conversion1"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("s","3600","min")
-        print("Calculated the time - will confirm it's 60 min")
-        assert output == "60", f"Expected 60 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_sec_to_min_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform SecToMin Conversion2"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("s","250000","min")
-        print("Calculated the time - will confirm it's 4,166.66667 min")
-        assert output == "4,166.66667", f"Expected 4,166.66667 but got {output}"
-
-############################################################################################
-# MS
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_ms_to_hr_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToHr Conversion1"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("ms","250000","h")
-        print("Calculated the time - will confirm it's 0.069444 hr")
-        assert output == "0.069444", f"Expected 0.069444 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ms_to_hr_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToHr Conversion2"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("ms","100000000","h")
-        print("Calculated the time - will confirm it's 27.77778 hr")
-        assert output == "27.77778", f"Expected 27.77778 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ms_to_sec_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToSec Conversion1"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("ms","450","s")
-        print("Calculated the time - will confirm it's 0.45 sec")
-        assert output == "0.45", f"Expected 0.45 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ms_to_sec_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToSec Conversion2"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("ms","35298","s")
-        print("Calculated the time - will confirm it's 35.298 sec")
-        assert output == "35.298", f"Expected 35.298 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ms_to_micros_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToµs Conversion1"):
-        print("Will calculate the time in µs")
-        output = unit_converter_page.convert_time("ms","20","µs")
-        print("Calculated the time - will confirm it's 20,000 µs")
-        assert output == "20,000", f"Expected 20,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ms_to_micros_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToµs Conversion2"):
-        print("Will calculate the time in µs")
-        output = unit_converter_page.convert_time("ms","0.323","µs")
-        print("Calculated the time - will confirm it's 323 µs")
-        assert output == "323", f"Expected 323 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ms_to_ns_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToNs Conversion1"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("ms","637","ns")
-        print("Calculated the time - will confirm it's 637,000,000 ns")
-        assert output == "637,000,000", f"Expected 637,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ms_to_ns_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToNs Conversion2"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("ms","2585","ns")
-        print("Calculated the time - will confirm it's 2,585,000,000 ns")
-        assert output == "2,585,000,000", f"Expected 2,585,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ms_to_min_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToMin Conversion1"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("ms","825","min")
-        print("Calculated the time - will confirm it's 0.01375 min")
-        assert output == "0.01375", f"Expected 0.01375 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ms_to_min_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform MsToMin Conversion2"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("ms","92226","min")
-        print("Calculated the time - will confirm it's 1.5371 min")
-        assert output == "1.5371", f"Expected 1.5371 but got {output}"
-
-############################################################################################
-# MicroSecond
-############################################################################################
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_hr_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsToHr Conversion1"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("µs","55000000","h")
-        print("Calculated the time - will confirm it's 0.015278 hr")
-        assert output == "0.015278", f"Expected 0.015278 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_hr_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsToHr Conversion2"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("µs","888777666","h")
-        print("Calculated the time - will confirm it's 0.24688 hr")
-        assert output == "0.24688", f"Expected 0.24688 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_s_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsTos Conversion1"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("µs","200000","s")
-        print("Calculated the time - will confirm it's 0.2 s")
-        assert output == "0.2", f"Expected 0.2 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_s_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsTos Conversion2"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("µs","745","s")
-        print("Calculated the time - will confirm it's 0.000745 s")
-        assert output == "0.000745", f"Expected 0.000745 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_ms_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsToms Conversion1"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("µs","623","ms")
-        print("Calculated the time - will confirm it's 0.623 ms")
-        assert output == "0.623", f"Expected 0.623 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_ms_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsToms Conversion2"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("µs","250000","ms")
-        print("Calculated the time - will confirm it's 250 ms")
-        assert output == "250", f"Expected 250 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_ns_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsTons Conversion1"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("µs","1250","ns")
-        print("Calculated the time - will confirm it's 1,250,000 ns")
-        assert output == "1,250,000", f"Expected 1,250,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_ns_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsTons Conversion2"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("µs","999","ns")
-        print("Calculated the time - will confirm it's 999,000 ns")
-        assert output == "999,000", f"Expected 999,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_min_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsToMin Conversion1"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("µs","1000000","min")
-        print("Calculated the time - will confirm it's 0.016667 min")
-        assert output == "0.016667", f"Expected 0.016667 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_micros_to_min_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform µsToMin Conversion2"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("µs","250000000","min")
-        print("Calculated the time - will confirm it's 4.16667 min")
-        assert output == "4.16667", f"Expected 4.16667 but got {output}"
-
-############################################################################################
-# NanoSecond
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_ns_to_hr_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsTohr Conversion1"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("ns","252525252","h")
-        print("Calculated the time - will confirm it's 0.000070146 hr")
-        assert output == "0.000070146", f"Expected 0.000070146 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ns_to_hr_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsTohr Conversion2"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("ns","9999999999","h")
-        print("Calculated the time - will confirm it's 0.0027778 hr")
-        assert output == "0.0027778", f"Expected 0.0027778 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ns_to_sec_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsToSec Conversion1"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("ns","209347","s")
-        print("Calculated the time - will confirm it's 0.00020935 sec")
-        assert output == "0.00020935", f"Expected 0.00020935 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ns_to_sec_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsToSec Conversion2"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("ns","7525950","s")
-        print("Calculated the time - will confirm it's 0.007526 sec")
-        assert output == "0.007526", f"Expected 0.007526 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ns_to_ms_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsToms Conversion1"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("ns","666666","ms")
-        print("Calculated the time - will confirm it's 0.66667 ms")
-        assert output == "0.66667", f"Expected 0.66667 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ns_to_ms_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsToms Conversion2"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("ns","8500000","ms")
-        print("Calculated the time - will confirm it's 8.5 ms")
-        assert output == "8.5", f"Expected 8.5 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ns_to_micros_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsToµs Conversion1"):
-        print("Will calculate the time in µs")
-        output = unit_converter_page.convert_time("ns","12","µs")
-        print("Calculated the time - will confirm it's 0.012 µs")
-        assert output == "0.012", f"Expected 0.012 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ns_to_micros_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsToµs Conversion2"):
-        print("Will calculate the time in µs")
-        output = unit_converter_page.convert_time("ns","555890","µs")
-        print("Calculated the time - will confirm it's 555.89 µs")
-        assert output == "555.89", f"Expected 555.89 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ns_to_min_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsTomin Conversion1"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("ns","6334100","min")
-        print("Calculated the time - will confirm it's 0.00010557 min")
-        assert output == "0.00010557", f"Expected 0.00010557 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_ns_to_min_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform nsTomin Conversion2"):
-        print("Will calculate the time in min")
-        output = unit_converter_page.convert_time("ns","12000000","min")
-        print("Calculated the time - will confirm it's 0.0002 min")
-        assert output == "0.0002", f"Expected 0.0002 but got {output}"
-
-############################################################################################
-# Min
-############################################################################################
-@pytest.mark.timeout(175)
-def test_perform_min_to_hr_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minTohr Conversion1"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("min","100","h")
-        print("Calculated the time - will confirm it's 1.66667 hr")
-        assert output == "1.66667", f"Expected 1.66667 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_min_to_hr_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minTohr Conversion2"):
-        print("Will calculate the time in hr")
-        output = unit_converter_page.convert_time("min","500.99","h")
-        print("Calculated the time - will confirm it's 8.34983 hr")
-        assert output == "8.34983", f"Expected 8.34983 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_min_to_sec_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minTosec Conversion1"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("min","321","s")
-        print("Calculated the time - will confirm it's 19,260 sec")
-        assert output == "19,260", f"Expected 19,260 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_min_to_sec_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minTosec Conversion2"):
-        print("Will calculate the time in sec")
-        output = unit_converter_page.convert_time("min","0.005","s")
-        print("Calculated the time - will confirm it's 0.3 sec")
-        assert output == "0.3", f"Expected 0.3 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_min_to_ms_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minToms Conversion1"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("min","500","ms")
-        print("Calculated the time - will confirm it's 30,000,000 ms")
-        assert output == "30,000,000", f"Expected 30,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_min_to_ms_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minToms Conversion2"):
-        print("Will calculate the time in ms")
-        output = unit_converter_page.convert_time("min","0.48","ms")
-        print("Calculated the time - will confirm it's 28,800 ms")
-        assert output == "28,800", f"Expected 28,800 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_min_to_micros_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minToµs Conversion1"):
-        print("Will calculate the time in µs")
-        output = unit_converter_page.convert_time("min","630","µs")
-        print("Calculated the time - will confirm it's 37,800,000,000 µs")
-        assert output == "37,800,000,000", f"Expected 37,800,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_min_to_micros_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minToµs Conversion2"):
-        print("Will calculate the time in µs")
-        output = unit_converter_page.convert_time("min","0.008","µs")
-        print("Calculated the time - will confirm it's 480,000 µs")
-        assert output == "480,000", f"Expected 480,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_min_to_ns_conversion1(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minTons Conversion1"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("min","0.0044","ns")
-        print("Calculated the time - will confirm it's 264,000,000 ns")
-        assert output == "264,000,000", f"Expected 264,000,000 but got {output}"
-
-@pytest.mark.timeout(175)
-def test_perform_min_to_ns_conversion2(driver):
-    unit_converter_page = UnitConverterPage(driver)
-
-    with appium_transaction("Perform minTons Conversion2"):
-        print("Will calculate the time in ns")
-        output = unit_converter_page.convert_time("min","0.0001","ns")
-        print("Calculated the time - will confirm it's 6,000,000 ns")
-        assert output == "6,000,000", f"Expected 6,000,000 but got {output}"
+    with appium_transaction(f"Perform {test_time_from_unit}_to_{test_time_to_unit} Conversion {transaction_suffix}"):
+        print(f"Will calculate the area in {test_time_to_unit}")
+
+        output = unit_converter_page.convert_time(
+            test_time_from_unit,
+            test_time_from_value,
+            test_time_to_unit
+        )
+        print(f"Calculated the time conversion - will confirm it's "f"{expected_value} {test_time_to_unit}")
+
+        assert output == expected_value, f"Expected {expected_value} but got {output}"
