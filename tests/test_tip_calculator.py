@@ -27,8 +27,19 @@ def test_access_tip_calculator(driver):
     "test_data_bill, test_data_tip, expected_value, transaction_suffix",
     [
         ("100", "20", 120.0, "1"),
-        ("375", "12", 420.0, "2"),
+        ("125", "15", 143.75, "2"),
+        ("650", "12", 728.00, "3"),
+        ("9510", "18", 11221.80, "4"),
+        ("250", "20", 300.00 , "5"),
+        ("1000", "22", 1220.00 , "6"),
+        ("350", "15", 402.50 , "7"),
+        ("2500", "22", 3050.00 , "8"),
+        ("5000", "25", 6250.00 , "9"),
+        ("12000", "22.5", 14700.00 , "10"),
     ],
+    ids=[
+        "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+    ]
 )
 
 def test_perform_tip_calculation(driver, test_data_bill, test_data_tip, expected_value, transaction_suffix):
