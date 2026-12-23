@@ -21,6 +21,7 @@ class DiscountCalculatorPage(BasePage):
     NUM2 = (AppiumBy.XPATH, '//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_num_2"]')
     NUM1 = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_num_1"]')
     NUM0 = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_num_0"]')
+    PERIOD = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_num_dot"]')
 
     CLEAR_BUTTON = (AppiumBy.XPATH, '//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_ac"]')
     EQUAL_BUTTON = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/btn_equal")')
@@ -33,6 +34,39 @@ class DiscountCalculatorPage(BasePage):
     MINI_MENU = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/btn_more")')
     CLEAR_ALL_BUTTON = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/recycleActions")')
     CONFIRM_CLEAR_ALL_BUTTON = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/btn_save")')
+
+    def enter_number(self, number):
+        digits = {
+            "0": self.NUM0, "1": self.NUM1, "2": self.NUM2,
+            "3": self.NUM3, "4": self.NUM4, "5": self.NUM5,
+            "6": self.NUM6, "7": self.NUM7, "8": self.NUM8,
+            "9": self.NUM9, ".": self.PERIOD,
+        }
+        for digit in str(number):
+            print(f"Will click on '{digit}'")
+            self.click(digits[digit])
+            print(f"Clicked on '{digit}'")
+
+    def enter_tax_percentage(self,tax_percentage):
+        print("Will enter the tax percentage")
+        self.click(self.TAX_RATE_FIELD)
+        self.click(self.CLEAR_BUTTON)
+        self.enter_number(tax_percentage)
+        print("Entered the tax percentage")
+
+    def enter_original_price(self,original_price):
+        print("Will enter the original price")
+        self.click(self.ORIGINAL_PRICE_FIELD)
+        self.click(self.CLEAR_BUTTON)
+        self.enter_number(original_price)
+        print("Entered the original price")
+
+    def enter_discount_percentage(self,discount_percentage):
+        print("Will enter the discount percentage")
+        self.click(self.DISCOUNT_PERCENTAGE_FIELD)
+        self.click(self.CLEAR_BUTTON)
+        self.enter_number(discount_percentage)
+        print("Entered the discount percentage")
 
     def open_from_home(self):
         print("Will click on the Discount Calculator option")
@@ -48,88 +82,14 @@ class DiscountCalculatorPage(BasePage):
 
     def calculate_discount(self, tax, original_price, discount):
         print("Will enter the tax percentage")
-
-        self.click(self.TAX_RATE_FIELD)
-
-        tax_str = str(tax)
-
-        for x in tax_str:
-            if x == "0":
-                self.click(self.NUM0)
-            elif x == "1":
-                self.click(self.NUM1)
-            elif x == "2":
-                self.click(self.NUM2)
-            elif x == "3":
-                self.click(self.NUM3)
-            elif x == "4":
-                self.click(self.NUM4)
-            elif x == "5":
-                self.click(self.NUM5)
-            elif x == "6":
-                self.click(self.NUM6)
-            elif x == "7":
-                self.click(self.NUM7)
-            elif x == "8":
-                self.click(self.NUM8)
-            elif x == "9":
-                self.click(self.NUM9)
-
-        print("Entered the tax rate value - now will enter the original price")
-        self.click(self.ORIGINAL_PRICE_FIELD)
-
-        original_price_str = str(original_price)
-
-        for x in original_price_str:
-            if x == "0":
-                self.click(self.NUM0)
-            elif x == "1":
-                self.click(self.NUM1)
-            elif x == "2":
-                self.click(self.NUM2)
-            elif x == "3":
-                self.click(self.NUM3)
-            elif x == "4":
-                self.click(self.NUM4)
-            elif x == "5":
-                self.click(self.NUM5)
-            elif x == "6":
-                self.click(self.NUM6)
-            elif x == "7":
-                self.click(self.NUM7)
-            elif x == "8":
-                self.click(self.NUM8)
-            elif x == "9":
-                self.click(self.NUM9)
-
-        print("Entered the original price - now will enter the discount percentage")
-        self.click(self.DISCOUNT_PERCENTAGE_FIELD)
-
-        discount_str = str(discount)
-
-        for x in discount_str:
-            if x == "0":
-                self.click(self.NUM0)
-            elif x == "1":
-                self.click(self.NUM1)
-            elif x == "2":
-                self.click(self.NUM2)
-            elif x == "3":
-                self.click(self.NUM3)
-            elif x == "4":
-                self.click(self.NUM4)
-            elif x == "5":
-                self.click(self.NUM5)
-            elif x == "6":
-                self.click(self.NUM6)
-            elif x == "7":
-                self.click(self.NUM7)
-            elif x == "8":
-                self.click(self.NUM8)
-            elif x == "9":
-                self.click(self.NUM9)
-
-        print("Entered the discount percentage - will now click on the Equal button")
+        self.enter_tax_percentage(tax)
+        print("Entered the tax percentage")
+        print("Will enter the original price")
+        self.enter_original_price(original_price)
+        print("Entered the original price")
+        print("Will enter the discount percentage")
+        self.enter_discount_percentage(discount)
+        print("Entered the discount percentage")
         self.click(self.EQUAL_BUTTON)
         print("Capturing the results...")
         return self.find(self.FINAL_AMOUNT_SAVED_VALUE).text, self.find(self.FINAL_TAX_VALUE).text, self.find(self.FINAL_PRICE_VALUE).text
