@@ -262,7 +262,7 @@ class BasePage:
     # ------------------------------------------------------------------
     # Actions
     # ------------------------------------------------------------------
-    @handle_anr_recovery
+    '''@handle_anr_recovery
     def click(self, locator, timeout=None, retries=2):
         try:
             self._wait(EC.element_to_be_clickable(locator), timeout).click()
@@ -273,6 +273,19 @@ class BasePage:
             y = element.location["y"] + element.size["height"] // 2
             # driver.tap() was removed in newer Appium-Python-Client versions
             self.driver.execute_script("mobile: clickGesture", {"x": x, "y": y})
+    '''
+
+    @handle_anr_recovery
+    def click(self, locator, timeout=None, retries=2):
+        for attempt in range(retries + 1):
+            try:
+                self._wait(EC.element_to_be_clickable(locator),timeout).click()
+                return
+            except (NoSuchElementException,StaleElementReferenceException,ElementClickInterceptedException,TimeoutException) as e:
+                if attempt == retries:
+                    raise
+                print(f"Click attempt {attempt + 1} failed: {e}. ""Retrying...")
+                time.sleep(1)
 
     @handle_anr_recovery
     def type(self, locator, text, clear=True, timeout=None, retries=2):
