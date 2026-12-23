@@ -29,8 +29,15 @@ def test_access_loan_calculator(driver):
         (1780250, 12.5, 360, 6839948.27, 5059698.27, 3),
         (25000, 3.8, 24, 26001.58, 1001.58, 4),
         (145000, 3.5, 12, 147763.64, 2763.64, 5),
-        (555000, 5, 36, 598818.52, 43818.52, 6)
+        (555000, 5, 36, 598818.52, 43818.52, 6),
+        (399000, 2, 72, 423750.69, 24750.69, 7),
+        (399000, 4, 60, 440891.54, 41891.54, 8),
+        (45250, 7, 36, 50298.79, 5048.79, 9),
+        (64820, 5.2, 72, 75596.10, 10776.10, 10),
     ],
+    ids=[
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+    ]
 )
 
 def test_equal_total_payment_loan_calculation(driver, loan_principle_amount, interest_percentage, interest_term, expected_total_payment_amount, expected_total_interest_amount, transaction_suffix):
