@@ -51,7 +51,6 @@ class DiscountCalculatorPage(BasePage):
 
         self.click(self.TAX_RATE_FIELD)
 
-        print("--- Performing Tax Rate clicks ---")
         tax_str = str(tax)
 
         for x in tax_str:
@@ -75,12 +74,10 @@ class DiscountCalculatorPage(BasePage):
                 self.click(self.NUM8)
             elif x == "9":
                 self.click(self.NUM9)
-        print("---------------------------------")
 
         print("Entered the tax rate value - now will enter the original price")
         self.click(self.ORIGINAL_PRICE_FIELD)
 
-        print("--- Performing Original Price clicks ---")
         original_price_str = str(original_price)
 
         for x in original_price_str:
@@ -104,12 +101,10 @@ class DiscountCalculatorPage(BasePage):
                 self.click(self.NUM8)
             elif x == "9":
                 self.click(self.NUM9)
-        print("---------------------------------")
 
         print("Entered the original price - now will enter the discount percentage")
         self.click(self.DISCOUNT_PERCENTAGE_FIELD)
 
-        print("--- Performing Discount Percentage clicks ---")
         discount_str = str(discount)
 
         for x in discount_str:
@@ -133,7 +128,6 @@ class DiscountCalculatorPage(BasePage):
                 self.click(self.NUM8)
             elif x == "9":
                 self.click(self.NUM9)
-        print("---------------------------------")
 
         print("Entered the discount percentage - will now click on the Equal button")
         self.click(self.EQUAL_BUTTON)

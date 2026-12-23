@@ -24,11 +24,22 @@ def test_access_discount_calculator(driver):
         assert is_displayed, "Discount header is not displayed"
         assert page_title == "Discount", f"Expected page title 'Discount' but found '{page_title}'"
 
-@pytest.mark.timeout(175)
-def test_perform_discount_calculation(driver):
+@pytest.mark.parametrize(
+    "tax_value, original_price, discount_percentage, expected_amount_saved, expected_tax, expected_final_price, transaction_suffix",
+    [
+        (15, 100, 5, 5.0, 14.25, 109.25, 1),
+        (20, 475, 18, 85.50, 77.90, 467.40, 2),
+    ],
+    ids=[
+        "1",
+        "2",
+    ]
+)
+
+def test_perform_discount_calculation(driver,tax_value,original_price,discount_percentage,expected_amount_saved,expected_tax,expected_final_price,transaction_suffix):
     discount_calculator_page = DiscountCalculatorPage(driver)
 
-    with appium_transaction("Perform Discount Calculation"):
+    with appium_transaction(f"Perform Discount Calculation {transaction_suffix}"):
         try:
             print("Clearing previous input on the Discount Page")
             discount_calculator_page.clear_entries()
@@ -39,33 +50,11 @@ def test_perform_discount_calculation(driver):
         print("Verify Discount Page loaded properly")
 
         print("Will calculate the amount saved, tax and final price using the calculator")
-        output = discount_calculator_page.calculate_discount("15", "100","5")
-        print("Calculated the amount saved, tax and final price using the calculator - will confirm the values are 5.0, 14.25, 109.25")
+        print(f"The input values are: Tax: {tax_value}, Original Price: {original_price}, Discount: {discount_percentage}")
+        output = discount_calculator_page.calculate_discount(tax_value, original_price, discount_percentage)
+        print("Calculated the amount saved, tax and final price using the calculator")
+        print(f"Will confirm the values are {expected_amount_saved}, {expected_tax}, {expected_final_price}")
         amount_saved, tax, price = output
-        assert float(amount_saved) == 5.0, f"Amount saved mismatch: {amount_saved}"
-        assert float(tax) == 14.25, f"Tax mismatch: {tax}"
-        assert float(price) == 109.25, f"Price mismatch: {price}"
-
-    @pytest.mark.timeout(175)
-    def test_perform_2nd_discount_calculation(driver):
-        discount_calculator_page = DiscountCalculatorPage(driver)
-
-        with appium_transaction("Perform 2nd Discount Calculation"):
-            try:
-                print("Clearing previous input on the Discount Page")
-                discount_calculator_page.clear_entries()
-            except:
-                print("No previous entries were seen hence there's no option to clear previous input")
-            print("Cleared previous input on the Discount Page")
-            assert discount_calculator_page.verify_loaded(), "Discount header not found"
-            print("Verify Discount Page loaded properly")
-
-            print("Will calculate the amount saved, tax and final price using the calculator")
-            second_output = discount_calculator_page.calculate_discount("20", "475", "18")
-            print(
-                "Calculated the amount saved, tax and final price using the calculator - will confirm the values are 85.50, 77.90, 467.40")
-            second_amount_saved, second_tax, second_price = second_output
-            assert float(second_amount_saved) == 5.0, f"Amount saved mismatch: {second_amount_saved}"
-            assert float(second_tax) == 14.25, f"Tax mismatch: {second_tax}"
-            assert float(second_price) == 109.25, f"Price mismatch: {second_price}"
-
+        assert float(amount_saved) == expected_amount_saved, f"Expected {expected_amount_saved} but got {amount_saved}"
+        assert float(tax) == expected_tax, f"Expected {expected_tax} but got {tax}"
+        assert float(price) == expected_final_price, f"Expected {expected_final_price} but got {price}"
