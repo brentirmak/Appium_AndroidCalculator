@@ -30,7 +30,14 @@ def test_access_loan_calculator(driver):
         (895000, 4.25, 144, 1351450.00, 456450.00, 4),
         (1000000, 9.5, 240, 2900000.00, 1900000.00, 5),
         (5000000, 12, 360, 23000000.00, 18000000.00, 6),
+        (10500, 4.80, 36, 12012.00, 1512.00, 7),
+        (3399850, 1.8, 24, 3522244.60, 122394.60, 8),
+        (550000, 3.3, 12, 568150.00, 18150.00, 9),
+        (999000, 5, 84, 1348650.00, 349650.00, 10),
     ],
+    ids=[
+        "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+    ]
 )
 
 def test_bullet_payment_loan_calculation(driver, loan_principle_amount, interest_percentage, interest_term, expected_total_payment_amount, expected_total_interest_amount, transaction_suffix):
