@@ -50,8 +50,7 @@ def test_equal_total_payment_loan_calculation(driver, loan_principle_amount, int
         side_menu.go_home()
         print("1st try - Clicked on the Home option/link - will click on the Loan Calculator option/link")
         side_menu.click_loan_calculator()
-        print(
-            "1st try - Clicked on the Loan Calculator option/link - will verify that the Loan Calculator header is displayed")
+        print("1st try - Clicked on the Loan Calculator option/link - will verify that the Loan Calculator header is displayed")
         assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
     except:
         time.sleep(5)
@@ -59,8 +58,7 @@ def test_equal_total_payment_loan_calculation(driver, loan_principle_amount, int
         side_menu.go_home()
         print("2nd try - Clicked on the Home option/link - will click on the Loan Calculator option/link")
         side_menu.click_loan_calculator()
-        print(
-            "2nd try - Clicked on the Loan Calculator option/link - will verify that the Loan Calculator header is displayed")
+        print("2nd try - Clicked on the Loan Calculator option/link - will verify that the Loan Calculator header is displayed")
         assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
 
     with appium_transaction(f"Perform Equal Total Payment Loan Calculation {transaction_suffix}"):
