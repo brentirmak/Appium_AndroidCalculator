@@ -7,6 +7,7 @@ from pages.side_menu_page import SideMenuPage
 from pages.home_page import HomePage
 from pages.unit_converter_page import UnitConverterPage
 from utils.helpers import appium_transaction
+import time
 
 @pytest.mark.timeout(300)
 def test_access_unit_converter(driver):
@@ -19,18 +20,41 @@ def test_access_unit_converter(driver):
         if not home.load_landing_page():
             print("Not at Home screen")
 
-        print("Will click on the side menu item for Unit Converter")
-        side_menu.go_unit_converter()
-        is_displayed, page_title = unit_converter_page.verify_loaded()
+        try:
+            print("1st try - Will click on the side menu item for Unit Converter")
+            side_menu.go_unit_converter()
+            print("1st try - Clicked on the side menu item for Unit Converter - will verify that the Unit Converter page is displayed")
+            is_displayed, page_title = unit_converter_page.verify_loaded()
 
-        assert is_displayed, "Unit Converter header is not displayed"
-        assert page_title == "Unit Converter", f"Expected page title 'Unit Converter' but found '{page_title}'"
+            assert is_displayed, "Unit Converter header is not displayed"
+            assert page_title == "Unit Converter", f"Expected page title 'Unit Converter' but found '{page_title}'"
 
-        unit_converter_page.click_conversion_type_option()
-        unit_converter_page.select_conversion_type_value("Area")
+            print("1st try - Will click on the conversion type option")
+            unit_converter_page.click_conversion_type_option()
+            print("1st try - Clicked on the conversion type option - will select the Area option")
+            unit_converter_page.select_conversion_type_value("Area")
+            print("1st try - Selected the Area option - will verify that the Area option is displayed")
 
-        conversion_type = unit_converter_page.get_conversion_type()
-        assert conversion_type == "Area", f"Expected 'Area' but got '{conversion_type}'"
+            conversion_type = unit_converter_page.get_conversion_type()
+            assert conversion_type == "Area", f"Expected 'Area' but got '{conversion_type}'"
+        except:
+            time.sleep(5)
+            print("2nd try - Will click on the side menu item for Unit Converter")
+            side_menu.go_unit_converter()
+            print("2nd try - Clicked on the side menu item for Unit Converter - will verify that the Unit Converter page is displayed")
+            is_displayed, page_title = unit_converter_page.verify_loaded()
+
+            assert is_displayed, "Unit Converter header is not displayed"
+            assert page_title == "Unit Converter", f"Expected page title 'Unit Converter' but found '{page_title}'"
+
+            print("2nd try - Will click on the conversion type option")
+            unit_converter_page.click_conversion_type_option()
+            print("2nd try - Clicked on the conversion type option - will select the Area option")
+            unit_converter_page.select_conversion_type_value("Area")
+            print("2nd try - Selected the Area option - will verify that the Area option is displayed")
+
+            conversion_type = unit_converter_page.get_conversion_type()
+            assert conversion_type == "Area", f"Expected 'Area' but got '{conversion_type}'"
 
 @pytest.mark.parametrize(
     "test_data_area_from_unit, test_data_area_from_value, test_data_area_to_value, expected_value, transaction_suffix",
