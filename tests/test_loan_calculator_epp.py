@@ -1,4 +1,5 @@
 import pytest
+import time
 from pages.side_menu_page import SideMenuPage
 from pages.home_page import HomePage
 from pages.loan_calculator_page import LoanCalculatorPage
@@ -43,10 +44,22 @@ def test_access_loan_calculator(driver):
 def test_equal_principle_payment_loan_calculation(driver, loan_principle_amount, interest_percentage, interest_term, expected_total_payment_amount, expected_total_interest_amount, transaction_suffix):
     loan_calculator_page = LoanCalculatorPage(driver)
     side_menu = SideMenuPage(driver)
-    side_menu.go_home()
-    print("Will click on the side menu item for Loan Calculator")
-    side_menu.click_loan_calculator()
-    assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
+
+    try:
+        print("1st try - Will click on the Home option/link")
+        side_menu.go_home()
+        print("1st try - Clicked on the Home option/link - will click on the Loan Calculator option/link")
+        side_menu.click_loan_calculator()
+        print("1st try - Clicked on the Loan Calculator option/link - will verify that the Loan Calculator header is displayed")
+        assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
+    except:
+        time.sleep(5)
+        print("2nd try - Will click on the Home option/link")
+        side_menu.go_home()
+        print("2nd try - Clicked on the Home option/link - will click on the Loan Calculator option/link")
+        side_menu.click_loan_calculator()
+        print("2nd try - Clicked on the Loan Calculator option/link - will verify that the Loan Calculator header is displayed")
+        assert loan_calculator_page.verify_loaded(), "Loan Calculator header not found"
 
     with appium_transaction(f"Perform Equal Principle Payment Loan Calculation {transaction_suffix}"):
         print(f"Will calculate the equal principle payment loan for {loan_principle_amount} with a {interest_percentage} interest percentage over a {interest_term} month term")
