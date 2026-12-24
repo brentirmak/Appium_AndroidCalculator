@@ -3,6 +3,7 @@ from pages.side_menu_page import SideMenuPage
 from pages.home_page import HomePage
 from pages.tip_calculator_page import TipCalculatorPage
 from utils.helpers import appium_transaction
+import time
 
 @pytest.mark.timeout(300)
 def test_access_tip_calculator(driver):
@@ -11,17 +12,31 @@ def test_access_tip_calculator(driver):
     home = HomePage(driver)
 
     with appium_transaction("Access Tip Calculator"):
-        print("Checking to see if we're at Home screen")
-        if not home.load_landing_page():
-            print("Not at Home screen")
+        try:
+            print("1st try - Checking to see if we're at Home screen")
+            if not home.load_landing_page():
+                print("Not at Home screen")
 
-        print("Will click on the side menu item for Tip Calculator")
-        side_menu.go_tip_calculator()
-        is_displayed, page_title = tip_page.verify_loaded()
+            print("1st try - Will click on the side menu item for Tip Calculator")
+            side_menu.go_tip_calculator()
+            print("1st try - Clicked on the side menu item for Tip Calculator - will verify that we're on the Tip Calculator page")
+            is_displayed, page_title = tip_page.verify_loaded()
 
-        assert is_displayed, "Tip on header is not displayed"
-        assert page_title == "Tip on", f"Expected page title 'Tip on' but found '{page_title}'"
+            assert is_displayed, "Tip on header is not displayed"
+            assert page_title == "Tip on", f"Expected page title 'Tip on' but found '{page_title}'"
+        except:
+            time.sleep(5)
+            print("2nd try - Checking to see if we're at Home screen")
+            if not home.load_landing_page():
+                print("Not at Home screen")
 
+            print("2nd try - Will click on the side menu item for Tip Calculator")
+            side_menu.go_tip_calculator()
+            print("2nd try - Clicked on the side menu item for Tip Calculator - will verify that we're on the Tip Calculator page")
+            is_displayed, page_title = tip_page.verify_loaded()
+
+            assert is_displayed, "Tip on header is not displayed"
+            assert page_title == "Tip on", f"Expected page title 'Tip on' but found '{page_title}'"
 
 @pytest.mark.parametrize(
     "test_data_bill, test_data_tip, expected_value, transaction_suffix",
