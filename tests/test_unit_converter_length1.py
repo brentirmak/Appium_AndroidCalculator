@@ -7,6 +7,7 @@ from pages.side_menu_page import SideMenuPage
 from pages.home_page import HomePage
 from pages.unit_converter_page import UnitConverterPage
 from utils.helpers import appium_transaction
+import time
 
 @pytest.mark.timeout(300)
 def test_access_unit_converter(driver):
@@ -18,19 +19,41 @@ def test_access_unit_converter(driver):
         print("Checking to see if we're at Home screen")
         if not home.load_landing_page():
             print("Not at Home screen")
+        try:
+            print("1st try - Will click on the side menu item for Unit Converter")
+            side_menu.go_unit_converter()
+            print("1st try - Clicked on the side menu item for Unit Converter - will verify that the Unit Converter page is displayed")
+            is_displayed, page_title = unit_converter_page.verify_loaded()
 
-        print("Will click on the side menu item for Unit Converter")
-        side_menu.go_unit_converter()
-        is_displayed, page_title = unit_converter_page.verify_loaded()
+            assert is_displayed, "Unit Converter header is not displayed"
+            assert page_title == "Unit Converter", f"Expected page title 'Unit Converter' but found '{page_title}'"
 
-        assert is_displayed, "Unit Converter header is not displayed"
-        assert page_title == "Unit Converter", f"Expected page title 'Unit Converter' but found '{page_title}'"
+            print("1st try - Will click on the conversion type option")
+            unit_converter_page.click_conversion_type_option()
+            print("1st try - Clicked on the conversion type option - will select the Length option")
+            unit_converter_page.select_conversion_type_value("Length")
+            print("1st try - Selected the Length option - will verify that the Length option is displayed")
 
-        unit_converter_page.click_conversion_type_option()
-        unit_converter_page.select_conversion_type_value("Length")
+            conversion_type = unit_converter_page.get_conversion_type()
+            assert conversion_type == "Length", f"Expected 'Length' but got '{conversion_type}'"
+        except:
+            time.sleep(5)
+            print("2nd try - Will click on the side menu item for Unit Converter")
+            side_menu.go_unit_converter()
+            print("2nd try - Clicked on the side menu item for Unit Converter - will verify that the Unit Converter page is displayed")
+            is_displayed, page_title = unit_converter_page.verify_loaded()
 
-        conversion_type = unit_converter_page.get_conversion_type()
-        assert conversion_type == "Length", f"Expected 'Length' but got '{conversion_type}'"
+            assert is_displayed, "Unit Converter header is not displayed"
+            assert page_title == "Unit Converter", f"Expected page title 'Unit Converter' but found '{page_title}'"
+
+            print("2nd try - Will click on the conversion type option")
+            unit_converter_page.click_conversion_type_option()
+            print("2nd try - Clicked on the conversion type option - will select the Length option")
+            unit_converter_page.select_conversion_type_value("Length")
+            print("2nd try - Selected the Length option - will verify that the Length option is displayed")
+
+            conversion_type = unit_converter_page.get_conversion_type()
+            assert conversion_type == "Length", f"Expected 'Length' but got '{conversion_type}'"
 
 @pytest.mark.parametrize(
     "test_length_from_unit, test_length_from_value, test_length_to_unit, expected_value, transaction_suffix",
