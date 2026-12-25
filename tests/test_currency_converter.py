@@ -26,180 +26,39 @@ def test_access_currency_converter(driver):
         assert is_displayed, "Currency Converter header is not displayed"
         assert page_title == "Currency Converter", f"Expected page title 'Currency Converter' but found '{page_title}'"
 
+@pytest.mark.parametrize(
+    "test_currency_from, test_currency_from_value, test_currency_to, expected_range1, expected_range2, transaction_suffix",
+    [
+        ("USD", "100", "JPY", "15000", "16500", "1"),
+        ("GBP", "100", "TRY", "6000", "7500", "2"),
+        ("USD", "395", "GBP", "280", "320", "3"),
+        ("EUR", "100", "MXN", "1900", "2700", "4"),
+        ("CAD", "765", "AUD", "750", "850", "5"),
+        ("COP", "325985", "INR", "8250", "12000", "6"),
+        ("KRW", "95280", "USD", "65", "75", "7"),
+        ("HKD", "275", "JPY", "4750", "6000", "8"),
+        ("TRY", "663311", "EUR", "11500", "12500", "9"),
+        ("BGN", "10000", "EGP", "295000", "310000", "10"),
+        ("VND", "95000", "JMD", "550", "600", "11"),
+        ("BGN", "32500", "SGD", "23750", "25250", "12"),
+        ("ILS", "33333", "UYU", "435000", "465000", "13"),
+        ("SEK", "8725000", "PLN", "3350000", "3500000", "14"),
+        ("PHP", "95000", "EGP", "76000", "78500", "15"),
+    ],
+    ids=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+)
+
 @pytest.mark.timeout(175)
-def test_perform_usd_to_yen_conversion(driver):
+def test_perform_currency_conversion(driver, test_currency_from, test_currency_from_value, test_currency_to, expected_range1, expected_range2, transaction_suffix):
     currency_converter_page = CurrencyConverterPage(driver)
 
-    with appium_transaction("Perform USD to Yen Currency Conversion"):
-        print("Will calculate the USD to Japanese Yen")
-        output = currency_converter_page.convert_currency("USD", 100, "JPY")
+    with appium_transaction(f"Perform Currency Conversion {transaction_suffix}"):
+        print(f"Will calculate {test_currency_from} to {test_currency_to}")
+        output = currency_converter_page.convert_currency(test_currency_from, test_currency_from_value, test_currency_to)
 
         output_value = float(output.replace(",", ""))
 
-        print("Calculated the $ conversion - will confirm it's between 15,000 and 16,500 Yen")
-        assert 15000 <= output_value <= 16500, (
-            f"Expected value between 15,000 and 16,500 but got {output_value}"
-        )
-
-@pytest.mark.timeout(175)
-def test_perform_gbp_to_lira_conversion(driver):
-    currency_converter_page = CurrencyConverterPage(driver)
-    side_menu_page = SideMenuPage(driver)
-
-    print("Will open the menu and click on the Currency Converter option")
-    side_menu_page.click_currency_converter()
-    print("Clicked on the Currency Converter option")
-    time.sleep(5)
-
-    with appium_transaction("Perform GBP to TR Lira Currency Conversion"):
-        print("Will calculate the GBP to Turkish Lira")
-        output = currency_converter_page.convert_currency("GBP", 100, "TRY")
-
-        output_value = float(output.replace(",", ""))
-
-        print("Calculated the GBP conversion - will confirm it's between 6000 and 7500 Turkish Lira")
-        assert 6000 <= output_value <= 7500, (
-            f"Expected value between 6000 and 7500 but got {output_value}"
-        )
-
-@pytest.mark.timeout(175)
-def test_perform_usd_to_gbp_conversion(driver):
-    currency_converter_page = CurrencyConverterPage(driver)
-    side_menu_page = SideMenuPage(driver)
-
-    print("Will open the menu and click on the Currency Converter option")
-    side_menu_page.click_currency_converter()
-    print("Clicked on the Currency Converter option")
-    time.sleep(5)
-
-    with appium_transaction("Perform USD to GBP Currency Conversion"):
-        print("Will calculate USD to GBP")
-        output = currency_converter_page.convert_currency("USD", 395, "GBP")
-
-        output_value = float(output.replace(",", ""))
-
-        print("Calculated the USD conversion - will confirm it's between 280.00 and 320.00 GBP")
-        assert 280.00 <= output_value <= 320.00, (
-            f"Expected value between 280.00 and 320.00 but got {output_value}"
-        )
-
-@pytest.mark.timeout(175)
-def test_perform_eur_to_mxn_conversion(driver):
-    currency_converter_page = CurrencyConverterPage(driver)
-    side_menu_page = SideMenuPage(driver)
-
-    print("Will open the menu and click on the Currency Converter option")
-    side_menu_page.click_currency_converter()
-    print("Clicked on the Currency Converter option")
-    time.sleep(5)
-
-    with appium_transaction("Perform EUR to MXN Currency Conversion"):
-        print("Will calculate EUR to MXN")
-        output = currency_converter_page.convert_currency("EUR", 100, "MXN")
-        output_value = float(output.replace(",", ""))
-
-        print("Calculated the USD conversion - will confirm it's between 1,900 and 2,700 MXN")
-        assert 1900.00 <= output_value <= 2700.00, (
-            f"Expected value between 1,900 and 2,700 but got {output_value}"
-        )
-
-@pytest.mark.timeout(175)
-def test_perform_cad_to_aud_conversion(driver):
-    currency_converter_page = CurrencyConverterPage(driver)
-    side_menu_page = SideMenuPage(driver)
-
-    print("Will open the menu and click on the Currency Converter option")
-    side_menu_page.click_currency_converter()
-    print("Clicked on the Currency Converter option")
-    time.sleep(5)
-
-    with appium_transaction("Perform CAD to AUD Currency Conversion"):
-        print("Will calculate CAD to AUD")
-        output = currency_converter_page.convert_currency("CAD", 765, "AUD")
-        output_value = float(output.replace(",", ""))
-
-        print("Calculated the USD conversion - will confirm it's between 750 and 850 AUD")
-        assert 750.0 <= output_value <= 850.0, (
-            f"Expected value between 770.0 and 850.0 but got {output_value}"
-        )
-
-@pytest.mark.timeout(175)
-def test_perform_cop_to_inr_conversion(driver):
-    currency_converter_page = CurrencyConverterPage(driver)
-    side_menu_page = SideMenuPage(driver)
-
-    print("Will open the menu and click on the Currency Converter option")
-    side_menu_page.click_currency_converter()
-    print("Clicked on the Currency Converter option")
-    time.sleep(5)
-
-    with appium_transaction("Perform COP to INR Currency Conversion"):
-        print("Will calculate COP to INR")
-        output = currency_converter_page.convert_currency("COP", 325985, "INR")
-        output_value = float(output.replace(",", ""))
-
-        print("Calculated the COP conversion - will confirm it's between 8,250 and 12,000 INR")
-        assert 8250 <= output_value <= 12000, (
-            f"Expected value between 8250 and 12000 but got {output_value}"
-        )
-
-
-@pytest.mark.timeout(175)
-def test_perform_krw_to_usd_conversion(driver):
-    currency_converter_page = CurrencyConverterPage(driver)
-    side_menu_page = SideMenuPage(driver)
-
-    print("Will open the menu and click on the Currency Converter option")
-    side_menu_page.click_currency_converter()
-    print("Clicked on the Currency Converter option")
-    time.sleep(5)
-
-    with appium_transaction("Perform KRW to USD Currency Conversion"):
-        print("Will calculate KRW to USD")
-        output = currency_converter_page.convert_currency("KRW", 95280, "USD")
-        output_value = float(output.replace(",", ""))
-
-        print("Calculated the KRW conversion - will confirm it's between 65 and 75 USD")
-        assert 65.00 <= output_value <= 75.00, (
-            f"Expected value between 65 and 75 but got {output_value}"
-        )
-
-@pytest.mark.timeout(175)
-def test_perform_hkd_to_jpy_conversion(driver):
-    currency_converter_page = CurrencyConverterPage(driver)
-    side_menu_page = SideMenuPage(driver)
-
-    print("Will open the menu and click on the Currency Converter option")
-    side_menu_page.click_currency_converter()
-    print("Clicked on the Currency Converter option")
-    time.sleep(5)
-
-    with appium_transaction("Perform HKD to JPY Currency Conversion"):
-        print("Will calculate HKD to JPY")
-        output = currency_converter_page.convert_currency("HKD", 275, "JPY")
-        output_value = float(output.replace(",", ""))
-
-        print("Calculated the HKD conversion - will confirm it's between 65 and 75 JPY")
-        assert 4750.00 <= output_value <= 6000.00, (
-            f"Expected value between 4750 and 6000 but got {output_value}"
-        )
-
-@pytest.mark.timeout(175)
-def test_perform_try_to_eur_conversion(driver):
-    currency_converter_page = CurrencyConverterPage(driver)
-    side_menu_page = SideMenuPage(driver)
-
-    print("Will open the menu and click on the Currency Converter option")
-    side_menu_page.click_currency_converter()
-    print("Clicked on the Currency Converter option")
-    time.sleep(5)
-
-    with appium_transaction("Perform TRY to EUR Currency Conversion"):
-        print("Will calculate TRY to EUR")
-        output = currency_converter_page.convert_currency("TRY", 663311, "EUR")
-        output_value = float(output.replace(",", ""))
-
-        print("Calculated the HKD conversion - will confirm it's between 1850000.00 and 2500000.00 EUR")
-        assert 11500.00 <= output_value <= 12500.00, (
-            f"Expected value between 11500 and 12500 but got {output_value}"
+        print(f"Calculated the {test_currency_from} conversion - will confirm it's between {expected_range1} and {expected_range2} {test_currency_to}")
+        assert float(expected_range1) <= output_value <= float(expected_range2), (
+            f"Expected value between {expected_range1} and {expected_range2} but got {output_value}"
         )
