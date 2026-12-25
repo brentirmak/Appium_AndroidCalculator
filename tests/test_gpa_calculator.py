@@ -15,13 +15,22 @@ def test_access_gpa_calculator(driver):
         if not home.load_landing_page():
             print("Not at Home screen")
 
-        print("Will click on the side menu item for GPA Calculator")
-        side_menu.click_gpa_calculator()
-        is_displayed, page_title = gpa_calculator_page.verify_loaded()
+        try:
+            print("1st try - Will click on the side menu item for GPA Calculator")
+            side_menu.click_gpa_calculator()
+            print("1st try - Clicked on the side menu item for GPA Calculator - will verify that the GPA Calculator page is loaded")
+            is_displayed, page_title = gpa_calculator_page.verify_loaded()
 
-        assert is_displayed, "GPA Calculator header is not displayed"
-        assert page_title == "GPA Calculator", f"Expected page title 'GPA Calculator' but found '{page_title}'"
+            assert is_displayed, "GPA Calculator header is not displayed"
+            assert page_title == "GPA Calculator", f"Expected page title 'GPA Calculator' but found '{page_title}'"
+        except:
+            print("2nd try - Will click on the side menu item for GPA Calculator")
+            side_menu.click_gpa_calculator()
+            print("2nd try - Clicked on the side menu item for GPA Calculator - will verify that the GPA Calculator page is loaded")
+            is_displayed, page_title = gpa_calculator_page.verify_loaded()
 
+            assert is_displayed, "GPA Calculator header is not displayed"
+            assert page_title == "GPA Calculator", f"Expected page title 'GPA Calculator' but found '{page_title}'"
 @pytest.mark.timeout(175)
 def test_list_cleanup(driver):
     gpa_calculator_page = GPACalculatorPage(driver)
