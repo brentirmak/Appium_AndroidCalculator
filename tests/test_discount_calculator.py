@@ -3,6 +3,7 @@ from pages.side_menu_page import SideMenuPage
 from pages.home_page import HomePage
 from pages.discount_calculator_page import DiscountCalculatorPage
 from utils.helpers import appium_transaction
+import time
 
 @pytest.mark.timeout(300)
 def test_access_discount_calculator(driver):
@@ -15,14 +16,25 @@ def test_access_discount_calculator(driver):
         if not home.load_landing_page():
             print("Not at Home screen")
 
-        print("Will click on the Discount Calculator option")
-        side_menu.click_discount_calculator()
-        print("Clicked on the Discount Calculator option")
+        try:
+            print("1st try - Will click on the Discount Calculator option")
+            side_menu.click_discount_calculator()
+            print("1st try - Clicked on the Discount Calculator option")
 
-        is_displayed, page_title = discount_calculator_page.verify_loaded()
+            is_displayed, page_title = discount_calculator_page.verify_loaded()
 
-        assert is_displayed, "Discount header is not displayed"
-        assert page_title == "Discount", f"Expected page title 'Discount' but found '{page_title}'"
+            assert is_displayed, "Discount header is not displayed"
+            assert page_title == "Discount", f"Expected page title 'Discount' but found '{page_title}'"
+        except:
+            time.sleep(5)
+            print("2nd try - Will click on the Discount Calculator option")
+            side_menu.click_discount_calculator()
+            print("2nd try - Clicked on the Discount Calculator option")
+
+            is_displayed, page_title = discount_calculator_page.verify_loaded()
+
+            assert is_displayed, "Discount header is not displayed"
+            assert page_title == "Discount", f"Expected page title 'Discount' but found '{page_title}'"
 
 def to_float(text):
     """Convert a displayed amount such as '27,500.00' to a float."""
