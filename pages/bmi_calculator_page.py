@@ -34,6 +34,14 @@ class BMICalculatorPage(BasePage):
     BMI_CATEGORY_VALUE = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/bmi_category_tv")')
     BACK_BUTTON = (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/btn_back")')
 
+    def calculate_bmi(self, weight, weight_unit, height_cm, height_ft, height_in, height_unit, age, gender):
+        self.enter_weight(weight, weight_unit)
+        self.enter_height(height_cm, height_ft, height_in, height_unit)
+        self.enter_age(age)
+        self.select_gender(gender)
+        bmi_value, bmi_category_value = self.click_calculate_button()
+        return bmi_value, bmi_category_value
+
     def enter_number(self, number):
         digits = {
             "0": self.NUM0, "1": self.NUM1, "2": self.NUM2,
@@ -52,9 +60,13 @@ class BMICalculatorPage(BasePage):
         print("Page title: ", page_title)
         return self.exists(self.HEADER), page_title
 
-    def enter_weight_in_kg(self, weight):
-        print("Ensuring that kg is selected prior to entering weight")
-        self.click(self.WEIGHT_KG_BUTTON)
+    def enter_weight(self, weight, weight_unit):
+        if weight_unit == "kg":
+            print("Ensuring that kg is selected prior to entering weight")
+            self.click(self.WEIGHT_KG_BUTTON)
+        if weight_unit == "lbs":
+            print("Ensuring that lbs is selected prior to entering weight")
+            self.click(self.WEIGHT_LB_BUTTON)
         print("The kg option is selected - will click on the weight field")
         self.click(self.WEIGHT_FIELD)
         print("Will enter the weight in kg - first clearing the field")
@@ -66,56 +78,42 @@ class BMICalculatorPage(BasePage):
         weight_value = self.find(self.WEIGHT_FIELD).text
         print("Weight value: ", weight_value)
 
-    def enter_weight_in_lb(self, weight):
-        print("Ensuring that lb is selected prior to entering weight")
-        self.click(self.WEIGHT_LB_BUTTON)
-        print("The lb option is selected - will click on the weight field")
-        self.click(self.WEIGHT_FIELD)
-        print("Will enter the weight in lb - first clearing the field")
-        self.click(self.CLEAR_BUTTON)
-        print("Cleared the weight field - will enter value now")
-        self.enter_number(weight)
-        self.click(self.OK_BUTTON)
-        print(f"Entered weight in kg - will verify field contains ", weight)
-        weight_value = self.find(self.WEIGHT_FIELD).text
-        print("Weight value: ", weight_value)
-
-    def enter_height_in_cm(self,height):
-        print("Ensuring that height is selected prior to entering height")
-        self.click(self.HEIGHT_CM_BUTTON)
-        print("The cm option is selected - will click on the height field")
-        self.click(self.HEIGHT_CM_FIELD)
-        print("Will enter the height in cm - first clearing the field")
-        self.click(self.CLEAR_BUTTON)
-        print("Cleared the height field - will enter the value now")
-        self.enter_number(height)
-        self.click(self.OK_BUTTON)
-        print(f"Entered height in cm - will verify field contains ", height)
-        height_value = self.find(self.HEIGHT_CM_FIELD).text
-        print("Height value: ", height_value)
-
-    def enter_height_in_ft_in(self,ft_height, in_height):
-        print("Ensuring that height is selected prior to entering height")
-        self.click(self.HEIGHT_FT_IN_BUTTON)
-        print("The ft-in option is selected - will click on the height-ft field")
-        self.click(self.HEIGHT_FT_FIELD)
-        print("Clicked on the height-ft field - first clearing the field")
-        self.click(self.CLEAR_BUTTON)
-        print("Cleared the field - will enter the ft field now")
-        self.enter_number(ft_height)
-        self.click(self.OK_BUTTON)
-        print("The ft-in option is selected - will click on the height-in field")
-        self.click(self.HEIGHT_IN_FIELD)
-        print("Clicked on the height-in field - first clearing the field")
-        self.click(self.CLEAR_BUTTON)
-        print("Cleared the field - will enter the in field now")
-        self.enter_number(in_height)
-        self.click(self.OK_BUTTON)
-        print(f"Entered height in ft-in - will verify field contains ", ft_height, "' ", in_height, "\"")
-        height_ft_value = self.find(self.HEIGHT_FT_FIELD).text
-        print("Height ft value: ", height_ft_value)
-        height_in_value = self.find(self.HEIGHT_IN_FIELD).text
-        print("Height in value: ", height_in_value)
+    def enter_height(self, height_cm, height_ft, height_in, height_unit):
+        if height_unit == "cm":
+            print("Ensuring that height is selected prior to entering height")
+            self.click(self.HEIGHT_CM_BUTTON)
+            print("The cm option is selected - will click on the height field")
+            self.click(self.HEIGHT_CM_FIELD)
+            print("Will enter the height in cm - first clearing the field")
+            self.click(self.CLEAR_BUTTON)
+            print("Cleared the height field - will enter the value now")
+            self.enter_number(height_cm)
+            self.click(self.OK_BUTTON)
+            print(f"Entered height in cm - will verify field contains ", height_cm)
+            height_value = self.find(self.HEIGHT_CM_FIELD).text
+            print("Height value: ", height_value)
+        if height_unit == "ft-in":
+            print("Ensuring that height is selected prior to entering height")
+            self.click(self.HEIGHT_FT_IN_BUTTON)
+            print("The ft-in option is selected - will click on the height-ft field")
+            self.click(self.HEIGHT_FT_FIELD)
+            print("Clicked on the height-ft field - first clearing the field")
+            self.click(self.CLEAR_BUTTON)
+            print("Cleared the field - will enter the ft field now")
+            self.enter_number(height_ft)
+            self.click(self.OK_BUTTON)
+            print("The ft-in option is selected - will click on the height-in field")
+            self.click(self.HEIGHT_IN_FIELD)
+            print("Clicked on the height-in field - first clearing the field")
+            self.click(self.CLEAR_BUTTON)
+            print("Cleared the field - will enter the in field now")
+            self.enter_number(height_in)
+            self.click(self.OK_BUTTON)
+            print(f"Entered height in ft-in - will verify field contains ", height_ft, "' ", height_in, "\"")
+            height_ft_value = self.find(self.HEIGHT_FT_FIELD).text
+            print("Height ft value: ", height_ft_value)
+            height_in_value = self.find(self.HEIGHT_IN_FIELD).text
+            print("Height in value: ", height_in_value)
 
     def enter_age(self, age):
         print("Entering the age - will click on the Age field")
