@@ -45,8 +45,10 @@ def test_access_basic_calculator(driver):
         ("65", "n/a", "cube_root", "4.02073", "20"),
         ("5", "n/a", "factorial", "120", "21"),
         ("8", "n/a", "factorial", "40320", "22"),
+        {"5","n/a","ln","1.60944","23"},
+        {"400","n/a","ln","5.99146","24"},
     ],
-    ids=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]
+    ids=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]
 )
 @pytest.mark.timeout(175)
 def test_perform_scientific_calculation(driver, test_number1, test_unit, test_function, expected_result, transaction_suffix):
