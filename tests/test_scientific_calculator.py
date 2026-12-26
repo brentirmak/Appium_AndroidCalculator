@@ -1,13 +1,13 @@
 import pytest
 from pages.home_page import HomePage
-from pages.basic_calculator_page import BasicCalculatorPage
+from pages.scientific_calculator_page import ScientificCalculatorPage
 from utils.helpers import appium_transaction
 
 
 @pytest.mark.timeout(300)
 def test_access_basic_calculator(driver):
     home = HomePage(driver)
-    calc = BasicCalculatorPage(driver)
+    calc = ScientificCalculatorPage(driver)
 
     with appium_transaction("Access Basic Calculator"):
         if not home.load_landing_page():
@@ -50,7 +50,7 @@ def test_access_basic_calculator(driver):
 )
 @pytest.mark.timeout(175)
 def test_perform_scientific_calculation(driver, test_number1, test_unit, test_function, expected_result, transaction_suffix):
-    calc = BasicCalculatorPage(driver)
+    calc = ScientificCalculatorPage(driver)
 
     with appium_transaction(f"Perform Scientific Calculation with {test_function} {test_unit}"):
         print(f"Will perform scientific calculation - {test_number1} {test_function} {test_unit}")
@@ -58,6 +58,10 @@ def test_perform_scientific_calculation(driver, test_number1, test_unit, test_fu
         if not calc.verify_loaded():
             calc.open_from_home()
         calc.clear_input()
+
+        print("Will select Scientific calculation by clicking on the Simple button to toggle")
+        calc.select_scientific_calculator_type()
+        print("Selected Scientific calculation type")
 
         if test_function == "sin":
             output = calc.calculate_sin(test_number1, test_unit)
