@@ -58,7 +58,7 @@ class ScientificCalculatorPage(BasePage):
         print("Basic Calculator option has been clicked")
 
     def verify_loaded(self):
-        print("Will verify BMI Calculator header is displayed")
+        print("Will verify Basic Calculator header is displayed")
         page_title = self.find(self.HEADER).text
         print("Page title: ", page_title)
         return self.exists(self.HEADER), page_title
@@ -168,7 +168,7 @@ class ScientificCalculatorPage(BasePage):
             print("Ensuring that the Degrees button is selected")
             self.select_calculator_radians(False)
             print("Degrees button is selected")
-        print("Will click on the 'cos' button")
+        print("Will click on the 'tan' button")
         self.click(self.TAN_BUTTON)
         print(f"Clicked on the Cos button - will enter {number1}")
         self.enter_number(number1)
