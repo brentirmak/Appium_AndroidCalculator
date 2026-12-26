@@ -1,6 +1,5 @@
 from appium.webdriver.common.appiumby import AppiumBy
 from pages.base_page import BasePage
-import time
 
 class BasicCalculatorPage(BasePage):
 
@@ -68,7 +67,7 @@ class BasicCalculatorPage(BasePage):
         self.click(self.CLEAR_BTN)
         print("Clicked on the Clear button")
 
-    def select_calculator_type(self, calculator_type):
+    def select_scientific_calculator_type(self):
         print("Will select the Calculator type/mode")
         calculator_type = self.find(self.TYPE_BUTTON).text
         print("The current type is set to ", calculator_type)
@@ -82,28 +81,6 @@ class BasicCalculatorPage(BasePage):
         print("Will now clear the screen - to accept fresh input")
         self.click(self.CLEAR_BTN)
         print("Clicked on the Clear button")
-
-    def select_calculator_radians(self, radians_flag):
-        print("Will select the Calculator degrees vs radians mode")
-        calculator_radians_mode = self.find(self.RAD_BUTTON).text
-        print("The current type is set to ", calculator_radians_mode)
-
-        if calculator_radians_mode == "Deg" and radians_flag == False:
-            print("The calculator is already set to Degrees and radians flag is set to False")
-            print("No action to be taken")
-        elif calculator_radians_mode == "Deg" and radians_flag == True:
-            print("Calculator is set to Degrees and radians flag is set to True")
-            print("Will click on the Radians button - will click button to toggle to Radians")
-            self.click(self.RAD_BUTTON)
-            print("Clicked on the Radians button")
-        elif calculator_radians_mode == "Rad" and radians_flag == False:
-            print("Calculator is set to Radians and radians flag is set to False")
-            print("Will click on the Radians button - will click button to toggle to Degrees")
-            self.click(self.RAD_BUTTON)
-            print("Clicked on the Radians button")
-        elif calculator_radians_mode == "Rad" and radians_flag == True:
-            print("The calculator is already set to Radians and radians flag is set to True")
-            print("No action to be taken")
 
     def calculate_addition(self, number1, number2):
         print(f"Will calculate the addition of two numbers ", number1, " and ", number2)
@@ -168,166 +145,6 @@ class BasicCalculatorPage(BasePage):
         print(f"Clicked on the '%' button - will enter {number2}")
         self.enter_number(number2)
         print(f"Entered {number2} - will click on the '=' button")
-        self.click(self.RESULT_BTN)
-        print("Clicked on the '=' button - will return the result")
-
-        return self.find(self.OUTPUT).text
-
-    def calculate_sin(self, number1, mode):
-        print(f"Will calculate the sin of ", number1)
-        if self.exists(self.DELETE_IMG):
-            print("Clearing previous input")
-            self.click(self.CLEAR_BTN)
-        if mode == 'radians':
-            print("Ensuring that the Radians button is selected")
-            self.select_calculator_radians(True)
-            print("Radians button is selected")
-        else:
-            print("Ensuring that the Degrees button is selected")
-            self.select_calculator_radians(False)
-            print("Degrees button is selected")
-        print("Will click on the 'sin' button")
-        self.click(self.SIN_BUTTON)
-        print(f"Clicked on the Sin button - will enter {number1}")
-        self.enter_number(number1)
-        print(f"Entered {number1} - will close parenthesis")
-        self.click(self.PARENTHESES)
-        print("Closed parenthesis - will click on result button")
-        self.click(self.RESULT_BTN)
-        print("Clicked on the '=' button - will return the result")
-
-        return self.find(self.OUTPUT).text
-
-    def calculate_cos(self, number1, mode):
-        print(f"Will calculate the sin of ", number1)
-        if self.exists(self.DELETE_IMG):
-            print("Clearing previous input")
-            self.click(self.CLEAR_BTN)
-        if mode == 'radians':
-            print("Ensuring that the Radians button is selected")
-            self.select_calculator_radians(True)
-            print("Radians button is selected")
-        else:
-            print("Ensuring that the Degrees button is selected")
-            self.select_calculator_radians(False)
-            print("Degrees button is selected")
-        print("Will click on the 'cos' button")
-        self.click(self.COS_BUTTON)
-        print(f"Clicked on the Cos button - will enter {number1}")
-        self.enter_number(number1)
-        print(f"Entered {number1} - will close parenthesis")
-        self.click(self.PARENTHESES)
-        print("Closed parenthesis - will click on result button")
-        self.click(self.RESULT_BTN)
-        print("Clicked on the '=' button - will return the result")
-
-        return self.find(self.OUTPUT).text
-
-    def calculate_tan(self, number1, mode):
-        print(f"Will calculate the sin of ", number1)
-        if self.exists(self.DELETE_IMG):
-            print("Clearing previous input")
-            self.click(self.CLEAR_BTN)
-        if mode == 'radians':
-            print("Ensuring that the Radians button is selected")
-            self.select_calculator_radians(True)
-            print("Radians button is selected")
-        else:
-            print("Ensuring that the Degrees button is selected")
-            self.select_calculator_radians(False)
-            print("Degrees button is selected")
-        print("Will click on the 'cos' button")
-        self.click(self.TAN_BUTTON)
-        print(f"Clicked on the Cos button - will enter {number1}")
-        self.enter_number(number1)
-        print(f"Entered {number1} - will close parenthesis")
-        self.click(self.PARENTHESES)
-        print("Closed parenthesis - will click on result button")
-        self.click(self.RESULT_BTN)
-        print("Clicked on the '=' button - will return the result")
-
-        return self.find(self.OUTPUT).text
-
-    def calculate_log(self, number1):
-        print(f"Will calculate the log of ", number1)
-        if self.exists(self.DELETE_IMG):
-            print("Clearing previous input")
-            self.click(self.CLEAR_BTN)
-        print("Will click on the 'log' button")
-        self.click(self.LOG_BUTTON)
-        print(f"Clicked on the log button - will enter {number1}")
-        self.enter_number(number1)
-        print(f"Entered {number1} - will close parenthesis")
-        self.click(self.PARENTHESES)
-        print("Closed parenthesis - will click on result button")
-        self.click(self.RESULT_BTN)
-        print("Clicked on the '=' button - will return the result")
-
-        return self.find(self.OUTPUT).text
-
-    def calculate_power(self, number1, number2):
-        print(f"Will calculate ", number1, " to the power of ", number2)
-        if self.exists(self.DELETE_IMG):
-            print("Clearing previous input")
-            self.click(self.CLEAR_BTN)
-        print(f"Clicked on the Clear button - will enter {number1}")
-        self.enter_number(number1)
-        print(f"Entered {number1} - will click on the '^' button")
-        self.click(self.POWER_BUTTON)
-        print(f"Clicked on the '^' button - will enter {number2}")
-        self.enter_number(number2)
-        print(f"Entered {number2} - will close the parenthesis")
-        self.click(self.PARENTHESES)
-        print("Closed parenthesis - will click on result button")
-        self.click(self.RESULT_BTN)
-        print("Clicked on the '=' button - will return the result")
-
-        return self.find(self.OUTPUT).text
-
-    def calculate_square_root(self, number1):
-        print(f"Will calculate the square root of ", number1)
-        if self.exists(self.DELETE_IMG):
-            print("Clearing previous input")
-            self.click(self.CLEAR_BTN)
-        print("Will click on the 'square root' button")
-        self.click(self.SQUARE_ROOT_BUTTON)
-        print(f"Clicked on the square root button - will enter {number1}")
-        self.enter_number(number1)
-        print(f"Entered {number1} - will close parenthesis")
-        self.click(self.PARENTHESES)
-        print("Closed parenthesis - will click on result button")
-        self.click(self.RESULT_BTN)
-        print("Clicked on the '=' button - will return the result")
-
-        return self.find(self.OUTPUT).text
-
-    def calculate_cube_root(self, number1):
-        print(f"Will calculate the cube root of ", number1)
-        if self.exists(self.DELETE_IMG):
-            print("Clearing previous input")
-            self.click(self.CLEAR_BTN)
-        print("Will click on the 'cube root' button")
-        self.click(self.CUBE_ROOT_BUTTON)
-        print(f"Clicked on the cube root button - will enter {number1}")
-        self.enter_number(number1)
-        print(f"Entered {number1} - will close parenthesis")
-        self.click(self.PARENTHESES)
-        print("Closed parenthesis - will click on result button")
-        self.click(self.RESULT_BTN)
-        print("Clicked on the '=' button - will return the result")
-
-        return self.find(self.OUTPUT).text
-
-    def calculate_factorial(self, number1):
-        print(f"Will calculate the factorial of ", number1)
-        if self.exists(self.DELETE_IMG):
-            print("Clearing previous input")
-            self.click(self.CLEAR_BTN)
-        print(f"Will enter {number1}")
-        self.enter_number(number1)
-        print(f"Entered {number1} - will now click on the 'factorial' button")
-        self.click(self.FACTORIAL_BUTTON)
-        print("Clicked on the factorial button - will now click on result button")
         self.click(self.RESULT_BTN)
         print("Clicked on the '=' button - will return the result")
 
