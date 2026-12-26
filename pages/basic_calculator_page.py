@@ -57,28 +57,13 @@ class BasicCalculatorPage(BasePage):
         print("Basic Calculator option has been clicked")
 
     def verify_loaded(self):
-        print("Will verify BMI Calculator header is displayed")
+        print("Will verify Basic Calculator header is displayed")
         page_title = self.find(self.HEADER).text
         print("Page title: ", page_title)
         return self.exists(self.HEADER), page_title
 
     def clear_input(self):
         print("Will clear the screen - to accept fresh input")
-        self.click(self.CLEAR_BTN)
-        print("Clicked on the Clear button")
-
-    def select_scientific_calculator_type(self):
-        print("Will select the Calculator type/mode")
-        calculator_type = self.find(self.TYPE_BUTTON).text
-        print("The current type is set to ", calculator_type)
-
-        if calculator_type == "Scientific":
-            print("The calculator is already set to Scientific")
-        else:
-            self.click(self.TYPE_BUTTON)
-            print("Clicked on the Type button to set to Scientific")
-
-        print("Will now clear the screen - to accept fresh input")
         self.click(self.CLEAR_BTN)
         print("Clicked on the Clear button")
 
@@ -96,7 +81,6 @@ class BasicCalculatorPage(BasePage):
         print(f"Entered {number2} - will click on the '=' button")
         self.click(self.RESULT_BTN)
         print("Clicked on the '=' button - will return the result")
-
         return self.find(self.OUTPUT).text
 
     def calculate_subtraction(self, number1, number2):
@@ -113,7 +97,6 @@ class BasicCalculatorPage(BasePage):
         print(f"Entered {number2} - will click on the '=' button")
         self.click(self.RESULT_BTN)
         print("Clicked on the '=' button - will return the result")
-
         return self.find(self.OUTPUT).text
 
     def calculate_division(self, number1, number2):
@@ -130,7 +113,6 @@ class BasicCalculatorPage(BasePage):
         print(f"Entered {number2} - will click on the '=' button")
         self.click(self.RESULT_BTN)
         print("Clicked on the '=' button - will return the result")
-
         return self.find(self.OUTPUT).text
 
     def calculate_multiplication(self, number1, number2):
@@ -147,5 +129,4 @@ class BasicCalculatorPage(BasePage):
         print(f"Entered {number2} - will click on the '=' button")
         self.click(self.RESULT_BTN)
         print("Clicked on the '=' button - will return the result")
-
         return self.find(self.OUTPUT).text
