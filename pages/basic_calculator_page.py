@@ -19,6 +19,7 @@ class BasicCalculatorPage(BasePage):
     PERIOD = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_point"]')
     PARENTHESES = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_parentheses"]')
     PLUS = (AppiumBy.XPATH, '//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_plus"]')
+    PERCENTAGE = (AppiumBy.XPATH, '//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_percent"]')
     MINUS = (AppiumBy.XPATH, '//android.view.ViewGroup[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_reduce"]')
     DIV = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_div"]')
     MULTIPLY = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_mul"]')
