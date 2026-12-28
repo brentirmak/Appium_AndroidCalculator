@@ -4,13 +4,22 @@ from pages.home_page import HomePage
 from pages.gpa_calculator_page import GPACalculatorPage
 from utils.helpers import appium_transaction
 
+pytestmark = pytest.mark.parametrize(
+    "courses, expected_total_credits, expected_total_gpa, transaction_suffix",
+    [
+        ([("MATH", 3, 92),("PE", 2, 95), ("ENGLISH", 4, 88),("HISTORY", 3, 80),("FRENCH", 2, 94),
+          ("SCIENCE", 3, 83),("GEOGRAPHY", 3, 97)], 20.00, 89.30, 1,),
+    ],
+    ids=[1]
+)
+
 @pytest.mark.timeout(300)
-def test_access_gpa_calculator(driver):
+def test_access_gpa_calculator(driver, courses, expected_total_credits, expected_total_gpa, transaction_suffix):
     side_menu = SideMenuPage(driver)
     gpa_calculator_page = GPACalculatorPage(driver)
     home = HomePage(driver)
 
-    with appium_transaction("Access GPA Calculator"):
+    with appium_transaction(f"1-Access GPA Calculator {transaction_suffix}"):
         print("Checking to see if we're at Home screen")
         if not home.load_landing_page():
             print("Not at Home screen")
@@ -31,11 +40,12 @@ def test_access_gpa_calculator(driver):
 
             assert is_displayed, "GPA Calculator header is not displayed"
             assert page_title == "GPA Calculator", f"Expected page title 'GPA Calculator' but found '{page_title}'"
+
 @pytest.mark.timeout(175)
-def test_list_cleanup(driver):
+def test_list_cleanup(driver, courses, expected_total_credits, expected_total_gpa, transaction_suffix):
     gpa_calculator_page = GPACalculatorPage(driver)
 
-    with appium_transaction("List Cleanup"):
+    with appium_transaction(f"2-List Cleanup {transaction_suffix}"):
         subject_exists = True
         while subject_exists:
             print("Will verify that there's a subject entry in the list")
@@ -50,76 +60,31 @@ def test_list_cleanup(driver):
                 print("There are no records to be deleted")
 
 @pytest.mark.timeout(175)
-def test_add_subject_to_list(driver):
+def test_add_subject_to_list(driver, courses, expected_total_credits, expected_total_gpa, transaction_suffix):
+
     gpa_calculator_page = GPACalculatorPage(driver)
 
-    with appium_transaction("Add Subjects To List"):
-        print("Will click on the Click Add a Subject button")
-        gpa_calculator_page.click_add_a_subject_button()
-        print("Accessed Add a Subject screen")
+    with appium_transaction(f"3-Add Subjects To List {transaction_suffix}"):
+        for subject, credit, grade in courses:
+            if subject != "n/a":
+                print("Will click on the Click Add a Subject button")
+                gpa_calculator_page.click_add_a_subject_button()
+                print("Accessed Add a Subject screen")
 
-        print("Will add a subject to list")
-        gpa_calculator_page.enter_subject_details('MATH', 3, 92)
-        print("Subject has been added to list")
-
-        print("Will click on the Click Add a Subject button")
-        gpa_calculator_page.click_add_a_subject_button()
-        print("Accessed Add a Subject screen")
-
-        print("Will add a subject to list")
-        gpa_calculator_page.enter_subject_details('PE', 2, 95)
-        print("Subject has been added to list")
-
-        print("Will click on the Click Add a Subject button")
-        gpa_calculator_page.click_add_a_subject_button()
-        print("Accessed Add a Subject screen")
-
-        print("Will add a subject to list")
-        gpa_calculator_page.enter_subject_details('ENGLISH', 4, 88)
-        print("Subject has been added to list")
-
-        print("Will click on the Click Add a Subject button")
-        gpa_calculator_page.click_add_a_subject_button()
-        print("Accessed Add a Subject screen")
-
-        print("Will add a subject to list")
-        gpa_calculator_page.enter_subject_details('HISTORY', 3, 80)
-        print("Subject has been added to list")
-
-        print("Will click on the Click Add a Subject button")
-        gpa_calculator_page.click_add_a_subject_button()
-        print("Accessed Add a Subject screen")
-
-        print("Will add a subject to list")
-        gpa_calculator_page.enter_subject_details('FRENCH', 2, 94)
-        print("Subject has been added to list")
-
-        print("Will click on the Click Add a Subject button")
-        gpa_calculator_page.click_add_a_subject_button()
-        print("Accessed Add a Subject screen")
-
-        print("Will add a subject to list")
-        gpa_calculator_page.enter_subject_details('SCIENCE', 3, 83)
-        print("Subject has been added to list")
-
-        print("Will click on the Click Add a Subject button")
-        gpa_calculator_page.click_add_a_subject_button()
-        print("Accessed Add a Subject screen")
-
-        print("Will add a subject to list")
-        gpa_calculator_page.enter_subject_details('GEOGRAPHY', 3, 97)
-        print("Subject has been added to list")
+                print("Will add a subject to list")
+                gpa_calculator_page.enter_subject_details(subject, credit, grade)
+                print("Subject has been added to list")
 
         total_credits, total_gpa = gpa_calculator_page.capture_total_credit()
 
-        assert total_credits == "20.00", f"Expected 20.00 but got {total_credits}"
-        assert total_gpa == "89.30", f"Expected 89.30 but got {total_gpa}"
+        assert float(total_credits) == float(expected_total_credits), f"Expected {expected_total_credits} but got {total_credits}"
+        assert float(total_gpa) == float(expected_total_gpa), f"Expected {expected_total_gpa} but got {total_gpa}"
 
 @pytest.mark.timeout(175)
-def test_delete_subject_from_list(driver):
+def test_delete_subject_from_list(driver, courses, expected_total_credits, expected_total_gpa, transaction_suffix):
     gpa_calculator_page = GPACalculatorPage(driver)
 
-    with appium_transaction("Delete Subjects From List"):
+    with appium_transaction(f"4-Delete Subjects From List {transaction_suffix}"):
         subject_exists = True
         while subject_exists:
             print("Will verify that there's a subject entry in the list")
