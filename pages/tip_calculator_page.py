@@ -1,11 +1,16 @@
 from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import (
+    StaleElementReferenceException,
+    NoSuchElementException,
+    TimeoutException,
+)
 from pages.base_page import BasePage
 
 class TipCalculatorPage(BasePage):
 
-    HEADER = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_tip_on"]')
+    HEADER = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_title"]')
 
     TIP_ON_FIELD = (AppiumBy.XPATH, '//android.widget.TextView[@resource-id = "calculator.currencyconverter.tipcalculator.unitconverter:id/tv_switch_title"]')
     BILL_FIELD = (AppiumBy.XPATH,'//android.widget.EditText[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/et_bill"]')
@@ -16,7 +21,7 @@ class TipCalculatorPage(BasePage):
 
     TAX_PERCENTAGE_FORMAT = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tax_p')
     TAX_VALUE_FORMAT = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tax_v')
-    TAX_FIELD = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/et_tax_rate')
+    TAX_FIELD = (AppiumBy.XPATH, '//android.widget.EditText[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/et_tax_rate"]')
 
     EQUAL_BTN = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_equal"]')
 
@@ -38,13 +43,12 @@ class TipCalculatorPage(BasePage):
             self.safe_click(self.CLEAR_SAVE)
 
     def verify_loaded(self):
-        print("Will verify Loan Calculator header is displayed")
-        page_title = self.find(self.HEADER).text
-        print("Page title: ", page_title)
-        return self.exists(self.HEADER), page_title
+        WebDriverWait(self.driver, 10).until(
+            EC.text_to_be_present_in_element(self.HEADER,"Tip")
+        )
+        return True, "Tip"
 
-    def calculate_tip(self, tip_type, bill_amount, num_of_people, tip_amount):
-
+    def calculate_tip(self, tip_type, bill_amount, num_of_people, tip_amount, tax_amount):
         tip_on_field = WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(self.TIP_ON_FIELD))
         tip_on_value_from_app = tip_on_field.text
 
@@ -61,15 +65,11 @@ class TipCalculatorPage(BasePage):
             print(f"Recaptured tip on value from app: {tip_on_value_from_app}")
             print(f"Tip type from parameter: {tip_type}")
 
-        print("Will verify Tip Calculator header")
-        self.find(self.HEADER)
-
         print("Will click on the Bill field")
         self.click(self.BILL_FIELD)
         print("Will enter bill value into the Bill field")
         self.type(self.BILL_FIELD, bill_amount)
         print("Entered the bill value into the Bill field - will click on the People field")
-
         self.click(self.PEOPLE_FIELD)
         print("Clicked on the People field - will enter the People value")
         self.type(self.PEOPLE_FIELD, num_of_people)
@@ -81,7 +81,12 @@ class TipCalculatorPage(BasePage):
         self.click(self.TIP_FIELD)
         print("Clicked on the Tip field - will enter the tip value")
         self.type(self.TIP_FIELD, tip_amount)
-        print("Entered the tip value in to the tip field - will click on the '=' icon")
+        self.click(self.EQUAL_BTN)
+        print("Entered the tip value in to the tip field - will click on the Tax field")
+        self.click(self.TAX_FIELD)
+        print("Clicked on the Tax field - will enter the Tax amount value")
+        self.type(self.TAX_FIELD, tax_amount)
+        print("Entered the tax value in to the tax field - will click on the '=' icon")
         self.click(self.EQUAL_BTN)
         print("Clicked on the Equal button - will capture the output")
         return float(self.find(self.TOTAL).text), float(self.find(self.TOTAL_PER_PERSON).text), float(self.find(self.TIP).text), float(self.find(self.TIP_PER_PERSON).text)
