@@ -23,6 +23,7 @@ class GPACalculatorPage(BasePage):
     NUM7 = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_num_7"]')
     NUM8 = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_num_8"]')
     NUM9 = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_num_9"]')
+    PERIOD = (AppiumBy.XPATH, '//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_num_dot"]')
     OK_BUTTON = (AppiumBy.XPATH,'//android.widget.ImageView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_ok"]')
 
     TOP_COURSE_ENTRY = (AppiumBy.ANDROID_UIAUTOMATOR,'new UiSelector().resourceId("calculator.currencyconverter.tipcalculator.unitconverter:id/tv_course_name")')
@@ -50,6 +51,18 @@ class GPACalculatorPage(BasePage):
         print("Will verify that there's no data under GPA Calculator")
         return self.exists(self.NO_DATA_LABEL)
 
+    def enter_number(self, number):
+        digits = {
+            "0": self.NUM0, "1": self.NUM1, "2": self.NUM2,
+            "3": self.NUM3, "4": self.NUM4, "5": self.NUM5,
+            "6": self.NUM6, "7": self.NUM7, "8": self.NUM8,
+            "9": self.NUM9, ".": self.PERIOD,
+        }
+        for digit in str(number):
+            print(f"Will click on '{digit}'")
+            self.click(digits[digit])
+            print(f"Clicked on '{digit}'")
+
     def enter_subject_details(self, subject, credit, grade):
         print("Will enter subject details - clicking on Subject Name field")
         self.click(self.SUBJECT_NAME_FIELD)
@@ -57,96 +70,12 @@ class GPACalculatorPage(BasePage):
         self.type(self.SUBJECT_NAME_FIELD, subject)
         print("Entered the subject name - will enter the Credits")
         self.click(self.CREDITS_FIELD)
-
-        for i in str(credit):
-            if i == "0":
-                print("Will click on '0'")
-                self.click(self.NUM0)
-                print("Clicked on '0'")
-            elif i == "1":
-                print("Will click on '1'")
-                self.click(self.NUM1)
-                print("Clicked on '1'")
-            elif i == "2":
-                print("Will click on '2'")
-                self.click(self.NUM2)
-                print("Clicked on '2'")
-            elif i == "3":
-                print("Will click on '3'")
-                self.click(self.NUM3)
-                print("Clicked on '3'")
-            elif i == "4":
-                print("Will click on '4'")
-                self.click(self.NUM4)
-                print("Clicked on '4'")
-            elif i == "5":
-                print("Will click on '5'")
-                self.click(self.NUM5)
-                print("Clicked on '5'")
-            elif i == "6":
-                print("Will click on '6'")
-                self.click(self.NUM6)
-                print("Clicked on '6'")
-            elif i == "7":
-                print("Will click on '7'")
-                self.click(self.NUM7)
-                print("Clicked on '7'")
-            elif i == "8":
-                print("Will click on '8'")
-                self.click(self.NUM8)
-                print("Clicked on '8'")
-            elif i == "9":
-                print("Will click on '9'")
-                self.click(self.NUM9)
-                print("Clicked on '9'")
-
+        self.enter_number(credit)
         print(f"Entered {credit} - will now click on the OK button")
         self.click(self.OK_BUTTON)
         print("Will now enter the Grade")
         self.click(self.GRADES_FIELD)
-
-        for i in str(grade):
-            if i == "0":
-                print("Will click on '0'")
-                self.click(self.NUM0)
-                print("Clicked on '0'")
-            elif i == "1":
-                print("Will click on '1'")
-                self.click(self.NUM1)
-                print("Clicked on '1'")
-            elif i == "2":
-                print("Will click on '2'")
-                self.click(self.NUM2)
-                print("Clicked on '2'")
-            elif i == "3":
-                print("Will click on '3'")
-                self.click(self.NUM3)
-                print("Clicked on '3'")
-            elif i == "4":
-                print("Will click on '4'")
-                self.click(self.NUM4)
-                print("Clicked on '4'")
-            elif i == "5":
-                print("Will click on '5'")
-                self.click(self.NUM5)
-                print("Clicked on '5'")
-            elif i == "6":
-                print("Will click on '6'")
-                self.click(self.NUM6)
-                print("Clicked on '6'")
-            elif i == "7":
-                print("Will click on '7'")
-                self.click(self.NUM7)
-                print("Clicked on '7'")
-            elif i == "8":
-                print("Will click on '8'")
-                self.click(self.NUM8)
-                print("Clicked on '8'")
-            elif i == "9":
-                print("Will click on '9'")
-                self.click(self.NUM9)
-                print("Clicked on '9'")
-
+        self.enter_number(grade)
         print(f"Entered {grade} - will now click on the OK button")
         self.click(self.OK_BUTTON)
         self.click(self.ADD_OK_BUTTON)
