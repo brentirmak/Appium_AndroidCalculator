@@ -1,9 +1,13 @@
 from appium.webdriver.common.appiumby import AppiumBy
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 
 class TipCalculatorPage(BasePage):
 
     HEADER = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_tip_on"]')
+
+    TIP_ON_FIELD = (AppiumBy.XPATH, '//android.widget.TextView[@resource-id = "calculator.currencyconverter.tipcalculator.unitconverter:id/tv_switch_title"]')
     BILL_FIELD = (AppiumBy.XPATH,'//android.widget.EditText[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/et_bill"]')
     PEOPLE_FIELD = (AppiumBy.XPATH,'//android.widget.EditText[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/et_people_count"]')
     TIP_PERCENTAGE_FORMAT = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tio_p')
@@ -39,7 +43,24 @@ class TipCalculatorPage(BasePage):
         print("Page title: ", page_title)
         return self.exists(self.HEADER), page_title
 
-    def calculate_tip(self, bill_amount, num_of_people, tip_amount):
+    def calculate_tip(self, tip_type, bill_amount, num_of_people, tip_amount):
+
+        tip_on_field = WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(self.TIP_ON_FIELD))
+        tip_on_value_from_app = tip_on_field.text
+
+        print(f"Captured tip on value from app: {tip_on_value_from_app}")
+        print(f"Tip type from parameter: {tip_type}")
+
+        if tip_on_value_from_app == tip_type:
+            print("The values from the application and the parameters match - no need to change")
+        else:
+            print("The values from the application and the parameters do NOT match - need to click for them to match")
+            self.click(self.TIP_ON_FIELD)
+            tip_on_field = WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(self.TIP_ON_FIELD))
+            tip_on_value_from_app = tip_on_field.text
+            print(f"Recaptured tip on value from app: {tip_on_value_from_app}")
+            print(f"Tip type from parameter: {tip_type}")
+
         print("Will verify Tip Calculator header")
         self.find(self.HEADER)
 
