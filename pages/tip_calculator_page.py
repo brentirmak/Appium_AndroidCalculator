@@ -17,8 +17,8 @@ class TipCalculatorPage(BasePage):
     TIP_PERCENTAGE_FORMAT = (AppiumBy.XPATH, '//android.widget.RadioButton[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tio_p"]')
     TIP_VALUE_FORMAT = (AppiumBy.XPATH,'//android.widget.RadioButton[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tio_v"]')
     TIP_FIELD = (AppiumBy.XPATH,'//android.widget.EditText[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/et_tip"]')
-    TAX_PERCENTAGE_FORMAT = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tax_p')
-    TAX_VALUE_FORMAT = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tax_v')
+    TAX_PERCENTAGE_FORMAT = (AppiumBy.XPATH,'//android.widget.RadioButton[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tax_p"]')
+    TAX_VALUE_FORMAT = (AppiumBy.XPATH,'//android.widget.RadioButton[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tax_v"]')
     TAX_FIELD = (AppiumBy.XPATH, '//android.widget.EditText[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/et_tax_rate"]')
     TOTAL = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_final_amount_value"]')
     TOTAL_PER_PERSON = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_average_amount_value"]')
@@ -45,7 +45,7 @@ class TipCalculatorPage(BasePage):
         )
         return True, "Tip"
 
-    def calculate_tip(self, tip_type, bill, num_of_people, tip_format, tip, tax):
+    def calculate_tip(self, tip_type, bill, num_of_people, tip_format, tip, tax_format, tax):
         tip_on_field = WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(self.TIP_ON_FIELD))
         tip_on_value_from_app = tip_on_field.text
 
@@ -99,11 +99,28 @@ class TipCalculatorPage(BasePage):
             self.click(self.CHECK_MARK_BUTTON)
             print("Clicked on the Checkmark button - will click on the Tax field")
 
+        if tax_format == "%":
+            print("The tip format is % - will click on the % radio button")
+            self.click(self.TAX_PERCENTAGE_FORMAT)
+            print("Clicked on the % radio button")
+        elif tax_format == "Value":
+            print("The tip format is 'Value' - will click on the 'Value' radio button")
+            self.click(self.TAX_VALUE_FORMAT)
+            print("Clicked on the 'Value' radio button")
+
         self.click(self.TAX_FIELD)
         print("Clicked on the Tax field - will enter the Tax amount value")
         self.type(self.TAX_FIELD, tax)
         print("Entered the tax value in to the tax field - will click on the '=' icon")
-        self.click(self.EQUAL_BTN)
-        print("Clicked on the Equal button - will capture the output")
+
+        if tax_format == "%":
+            print("Entered the tax value into the Tax field - will click on the Equal button")
+            self.click(self.EQUAL_BTN)
+            print("Clicked on the Equal button - will capture the output")
+        elif tax_format == "Value":
+            print("Entered the tax value into the Tax field - will click on the Checkmark button")
+            self.click(self.CHECK_MARK_BUTTON)
+            print("Clicked on the Checkmark button - will capture the output")
+
         return float(self.find(self.TOTAL).text), float(self.find(self.TOTAL_PER_PERSON).text), float(self.find(self.TIP).text), float(self.find(self.TIP_PER_PERSON).text)
 
