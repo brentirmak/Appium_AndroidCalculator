@@ -57,9 +57,12 @@ COURSE_DATA = [
       ("MUSIC", 2, 98), ("SOCIAL STUDIES", 4, 92)], 20.00, 90.50, 2,),
     ([("ART", 2, 96), ("ENGLISH", 3, 78), ("GEOGRAPHY", 3, 76), ("HISTORY", 3, 88), ("ITALIAN", 3, 75),
       ("MATH", 4, 89), ("SCIENCE", 3, 78)], 21.00, 82.52, 3,),
+    ([("ART", 2, 100), ("BIOLOGY", 3, 95), ("ENGLISH", 4, 95), ("FRENCH", 3, 95), ("GEOGRAPHY", 3, 98),
+      ("GERMAN", 3, 98), ("GYM", 4, 100), ("HISTORY", 3, 97), ("MATH", 4, 95), ("MUSIC", 3, 98),
+      ("SCIENCE", 3, 95)], 35.00, 96.80, 4,),
 ]
 
-@pytest.fixture(scope="class", params=COURSE_DATA, ids=["1", "2", "3"])
+@pytest.fixture(scope="class", params=COURSE_DATA, ids=[1, 2, 3, 4])
 def course_data(request):
     return request.param
 
