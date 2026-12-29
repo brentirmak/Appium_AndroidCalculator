@@ -9,8 +9,12 @@ pytestmark = pytest.mark.parametrize(
     [
         ([("MATH", 3, 92),("PE", 2, 95), ("ENGLISH", 4, 88),("HISTORY", 3, 80),("FRENCH", 2, 94),
           ("SCIENCE", 3, 83),("GEOGRAPHY", 3, 97)], 20.00, 89.30, 1,),
+        ([("BIOLOGY", 3, 89), ("CHEMISTRY", 3, 85), ("GERMAN", 3, 98), ("GYM", 2, 92), ("LITERATURE", 3, 82),
+          ("MUSIC", 2, 98), ("SOCIAL STUDIES", 4, 92)], 20.00, 90.50, 2,),
+        ([("ART", 2, 96), ("ENGLISH", 3, 78), ("GEOGRAPHY", 3, 76), ("HISTORY", 3, 88), ("ITALIAN", 3, 75),
+          ("MATH", 4, 89), ("SCIENCE", 3, 78)], 21.00, 82.52, 3,),
     ],
-    ids=[1]
+    ids=[1,2,3]
 )
 
 @pytest.mark.timeout(300)

@@ -5,9 +5,22 @@ class TipCalculatorPage(BasePage):
 
     HEADER = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_tip_on"]')
     BILL_FIELD = (AppiumBy.XPATH,'//android.widget.EditText[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/et_bill"]')
+    PEOPLE_FIELD = (AppiumBy.XPATH,'//android.widget.EditText[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/et_people_count"]')
+    TIP_PERCENTAGE_FORMAT = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tio_p')
+    TIP_VALUE_FORMAT = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tio_v')
     TIP_FIELD = (AppiumBy.XPATH,'//android.widget.EditText[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/et_tip"]')
+
+    TAX_PERCENTAGE_FORMAT = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tax_p')
+    TAX_VALUE_FORMAT = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/radio_tax_v')
+    TAX_FIELD = (AppiumBy.ACCESSIBILITY_ID,'calculator.currencyconverter.tipcalculator.unitconverter:id/et_tax_rate')
+
     EQUAL_BTN = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_equal"]')
-    OUTPUT = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_average_amount_value"]')
+
+    TOTAL = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_final_amount_value"]')
+    TOTAL_PER_PERSON = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_average_amount_value"]')
+    TIP = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_final_amount_tip"]')
+    TIP_PER_PERSON = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/tv_tips_pp_value"]')
+
     CLEAR_MORE = (AppiumBy.XPATH,'//android.widget.ImageView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_more"]')
     CLEAR_RECYCLE = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/recycleActions"]')
     CLEAR_SAVE = (AppiumBy.XPATH,'//android.widget.TextView[@resource-id="calculator.currencyconverter.tipcalculator.unitconverter:id/btn_save"]')
@@ -26,24 +39,29 @@ class TipCalculatorPage(BasePage):
         print("Page title: ", page_title)
         return self.exists(self.HEADER), page_title
 
-    def calculate_tip(self, bill: str, tip: str):
+    def calculate_tip(self, bill_amount, num_of_people, tip_amount):
         print("Will verify Tip Calculator header")
         self.find(self.HEADER)
 
         print("Will click on the Bill field")
         self.click(self.BILL_FIELD)
         print("Will enter bill value into the Bill field")
-        self.type(self.BILL_FIELD, bill)
-        print("Entered the bill value into the Bill field - will click on the Tip field")
+        self.type(self.BILL_FIELD, bill_amount)
+        print("Entered the bill value into the Bill field - will click on the People field")
+
+        self.click(self.PEOPLE_FIELD)
+        print("Clicked on the People field - will enter the People value")
+        self.type(self.PEOPLE_FIELD, num_of_people)
+        print("Entered the number of people - will click on the Tip field")
         tip_el = self.find(self.TIP_FIELD)
         print("Will clear the Tip field")
         tip_el.clear()
         print("Cleared the tip field - Will click on the Tip field again")
         self.click(self.TIP_FIELD)
         print("Clicked on the Tip field - will enter the tip value")
-        self.type(self.TIP_FIELD, tip)
+        self.type(self.TIP_FIELD, tip_amount)
         print("Entered the tip value in to the tip field - will click on the '=' icon")
         self.click(self.EQUAL_BTN)
         print("Clicked on the Equal button - will capture the output")
-        return float(self.find(self.OUTPUT).text)
+        return float(self.find(self.TOTAL).text), float(self.find(self.TOTAL_PER_PERSON).text), float(self.find(self.TIP).text), float(self.find(self.TIP_PER_PERSON).text)
 
