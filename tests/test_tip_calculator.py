@@ -39,29 +39,33 @@ def test_access_tip_calculator(driver):
             assert page_title == "Tip on", f"Expected page title 'Tip on' but found '{page_title}'"
 
 @pytest.mark.parametrize(
-    "test_data_bill, test_data_tip, expected_value, transaction_suffix",
+    "bill, tip, num_of_people, expected_total, expected_total_per_person, expected_tip, expected_tip_per_person, transaction_suffix",
     [
-        ("100", "20", 120.0, "1"),
-        ("125", "15", 143.75, "2"),
-        ("650", "12", 728.00, "3"),
-        ("9510", "18", 11221.80, "4"),
-        ("250", "20", 300.00 , "5"),
-        ("1000", "22", 1220.00 , "6"),
-        ("350", "15", 402.50 , "7"),
-        ("2500", "22", 3050.00 , "8"),
-        ("5000", "25", 6250.00 , "9"),
-        ("12000", "22.5", 14700.00 , "10"),
+        ("100", "20", 1, 120.0, 120.0, 20, 20, 1),
+        ("100", "20", 2, 120.0, 60, 20, 10, 2),
+        ("200", "15", 1, 230.0, 230.0, 30, 30, 3),
+        ("650", "10", 3, 715.0, 238.33, 65.00, 21.67, 4),
+        ("1250", "5", 5, 1312.50, 262.50, 62.50, 12.50, 5),
+        ("325", "12", 3, 364.00, 121.33, 39.00, 13.00, 6),
+        ("180", "15", 6, 207.00, 34.50, 27.00, 4.50, 7),
+        ("350", "18", 4, 413.00, 103.25, 63.00, 15.75, 8),
+        ("525", "15", 2, 603.75, 301.88, 78.75, 39.38, 9),
+        ("1600", "20", 8, 1920.00, 240.00, 320.00, 40.00, 10),
     ],
     ids=[
-        "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
     ]
 )
 
-def test_perform_tip_calculation(driver, test_data_bill, test_data_tip, expected_value, transaction_suffix):
+def test_perform_tip_calculation(driver, bill, tip, num_of_people, expected_total, expected_total_per_person, expected_tip, expected_tip_per_person, transaction_suffix):
     tip_page = TipCalculatorPage(driver)
 
     with appium_transaction(f"Perform Tip Calculation {transaction_suffix}"):
-        print(f"Will calculate the total bill amount for a {test_data_bill} bill with a {test_data_tip} % tip")
-        output = tip_page.calculate_tip(test_data_bill, test_data_tip)
-        print(f"Calculated the total bill amount - will confirm it's "f"{expected_value}")
-        assert output == expected_value, f"Expected {expected_value} but got {output}"
+        print(f"Will calculate the total bill amount for a {bill} bill with a {tip} % tip")
+        total, total_per_person, tip, tip_per_person = tip_page.calculate_tip(bill, num_of_people, tip)
+
+        assert total == float(expected_total), f"Expected total {expected_total} but got {total}"
+        assert total_per_person == float(expected_total_per_person), f"Expected per person {expected_total_per_person} but got {total_per_person}"
+        assert tip == float(expected_tip), f"Expected tip {expected_tip} but got {tip}"
+        assert tip_per_person == float(expected_tip_per_person), f"Expected tip {expected_tip_per_person} but got {tip_per_person}"
+
